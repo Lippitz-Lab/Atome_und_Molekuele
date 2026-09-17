@@ -1,0 +1,143 @@
+\usepackage{tikz,tikz-3dplot}
+\usepackage{pgf-spectra}
+\usepgfspectralibrary{data,pgfplots}
+
+\DeclareUnicodeCharacter{0393}{$\Gamma$} 
+\DeclareUnicodeCharacter{03C3}{$\sigma$} 
+
+
+\newcommand{\inputtikz}[1]{%
+
+ \tikzexternalenable
+  \tikzsetnextfilename{#1}%
+  \input{#1.tikz}%
+  \tikzexternaldisable
+
+}
+
+
+\usetikzlibrary{math,matrix,fit,positioning,intersections}
+
+\usetikzlibrary{calc}
+\usetikzlibrary{arrows.meta} %needed tikz library
+
+\usepackage{standalone}
+\usepackage{pgfplots}
+ \pgfplotsset{compat=newest}
+\usepgfplotslibrary{groupplots}
+\usepgfplotslibrary{fillbetween}
+
+\tikzset{>=latex}
+
+\usepackage{tikzorbital}
+ \usepackage{tikzsymbols}
+\usetikzlibrary{quotes,angles}
+
+\usepackage{currfile,hyperxmp}
+
+
+% \pgfplotsset{
+% tufte line/.style={
+%     axis line style={draw opacity=0},
+%     ytick=\empty,
+%     axis x line*=bottom,
+%     x axis line style={
+%       draw opacity=1,
+%       gray,
+%       thick
+% },
+%  %   yticklabel=\pgfmathprintnumber{\tick}
+%   }
+%   }
+
+% \tikzset{
+% mymat/.style={
+%     matrix of math nodes,
+%     left delimiter=|, right delimiter=|,
+%     align=center,
+%     column sep=-\pgflinewidth,
+% }
+% %,mymats/.style={
+% %    mymat,
+% %    nodes={draw,fill=#1}
+% %} 
+%  }
+ 
+% \newcommand{\myarrow}[5]{\draw[#4](#1.south -| #2)  -- ++(#3 :6mm) node[above,pos=0.55]{$#5$};
+% } 
+
+% \newcommand{\interactLp}[3]{\myarrow{#1-#2-1}{#1.west}{-135}{<-}{#3}} 
+% \newcommand{\interactLm}[3]{\myarrow{#1-#2-1}{#1.west}{+135}{->}{#3}} 
+% \newcommand{\interactRp}[3]{\myarrow{#1-#2-2}{#1.east}{ -45}{<-}{#3}} 
+% \newcommand{\interactRm}[3]{\myarrow{#1-#2-2}{#1.east}{ +45}{->}{#3}}  
+
+% \newcommand{\interactout}[2]{\myarrow{#1-1-1}{#1.west}{+135}{->,dashed}{#2}} 
+
+
+
+%from https://tex.stackexchange.com/questions/464580/drawing-a-perspective-ellipse-with-tikz/464588#464588
+% and https://tex.stackexchange.com/a/438695/121799
+
+\makeatletter
+%along x axis
+\define@key{x sphericalkeys}{radius}{\def\myradius{#1}}
+\define@key{x sphericalkeys}{theta}{\def\mytheta{#1}}
+\define@key{x sphericalkeys}{phi}{\def\myphi{#1}}
+\tikzdeclarecoordinatesystem{x spherical}{% %%%rotation around x
+    \setkeys{x sphericalkeys}{#1}%
+    \pgfpointxyz{\myradius*cos(\mytheta)}{\myradius*sin(\mytheta)*cos(\myphi)}{\myradius*sin(\mytheta)*sin(\myphi)}}
+
+%along y axis
+\define@key{y sphericalkeys}{radius}{\def\myradius{#1}}
+\define@key{y sphericalkeys}{theta}{\def\mytheta{#1}}
+\define@key{y sphericalkeys}{phi}{\def\myphi{#1}}
+\tikzdeclarecoordinatesystem{y spherical}{% %%%rotation around x
+    \setkeys{y sphericalkeys}{#1}%
+    \pgfpointxyz{\myradius*sin(\mytheta)*cos(\myphi)}{\myradius*cos(\mytheta)}{\myradius*sin(\mytheta)*sin(\myphi)}}
+
+%along z axis
+\define@key{z sphericalkeys}{radius}{\def\myradius{#1}}
+\define@key{z sphericalkeys}{theta}{\def\mytheta{#1}}
+\define@key{z sphericalkeys}{phi}{\def\myphi{#1}}
+\tikzdeclarecoordinatesystem{z spherical}{% %%%rotation around x
+    \setkeys{z sphericalkeys}{#1}%
+    \pgfpointxyz{\myradius*sin(\mytheta)*cos(\myphi)}{\myradius*sin(\mytheta)*sin(\myphi)}{\myradius*cos(\mytheta)}}
+
+
+\makeatother % https://tex.stackexchange.com/a/438695/121799
+
+
+
+
+% Author: Izaak Neutelings (March 2019)
+%v from https://tikz.net/blackbody_plots/
+
+
+\pgfdeclareverticalshading{rainbow}{100bp}{
+  color(0bp)=(red); color(25bp)=(red); color(35bp)=(yellow);
+  color(45bp)=(green); color(55bp)=(cyan); color(65bp)=(blue);
+  color(75bp)=(violet); color(100bp)=(violet)
+}
+
+% PLANCK & RAYLEIGH-JEANS
+% 2hc^2/lambda^5 = 2 * 6.62607015e-34 * 299792458^2
+%                = 1.191042972e-16
+%    W.m -> kW.nm: 1.191042972e26
+%  hc/k lambda T = 6.62607015e-34*299792458/(1.38064852e-23)
+%                = 0.01438777378
+%         m -> nm: 0.01438777378e9
+% 2ckT/lambda^4  = 2 * 299792458 * 1.38064852e-23
+%                = 8.278160269e-15
+%    W.m -> kW.nm: 8.278160269e18
+\pgfmathdeclarefunction{planck}{2}{%
+  \pgfmathparse{1.191042972e26/(#1^5)/(exp(0.01439e9/(#1*#2))-1)}%
+}
+\pgfmathdeclarefunction{rayleighjeans}{2}{%
+  \pgfmathparse{8.278160269e18*#2/(#1^4)}%
+}
+\pgfmathdeclarefunction{wien}{2}{%
+  \pgfmathparse{1.191042972e26/(#1^5)*exp(-0.01439e9/(#1*#2))}%
+}
+\pgfmathdeclarefunction{lampeak}{1}{% % Wien's displacement law
+  \pgfmathparse{2.898e6/#1}%
+}
