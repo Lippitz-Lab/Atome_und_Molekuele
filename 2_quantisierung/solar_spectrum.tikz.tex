@@ -1,0 +1,31 @@
+% \documentclass{standalone}
+%  \input{../tikz_header}
+
+
+
+
+%  \begin{document}
+
+
+
+\begin{tikzpicture}
+
+  \begin{axis}
+    [font=\footnotesize,
+      %ymin = 0, ymax = 766, 
+      xmin=0, 
+      xmax=10,
+      %ticks=none,
+      width=110mm, height=40mm,
+      ymode=log,
+      xlabel={Wellenlänge (\textmu m)},
+      ylabel={Intensität}
+      ]
+      \addplot[blue,mark=none] table[x expr=\thisrowno{0}/1e3, y index=1,col sep=tab, skip first n=13] {\currfiledir data/solar_spectrum.csv};
+
+     \end{axis}
+\end{tikzpicture}
+
+%\end{document}
+
+
