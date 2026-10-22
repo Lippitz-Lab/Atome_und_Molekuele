@@ -1,0 +1,45 @@
+%  \documentclass{standalone}
+%   \input{../tikz_header}
+
+
+
+
+%  \begin{document}
+
+
+
+\begin{tikzpicture}
+
+  \begin{axis}
+    [font=\footnotesize,
+      %ymin = 0, ymax = 766, 
+      xmin=-0.5, xmax=20.5,
+     % xmax=10,
+    xtick=\empty,  
+    width=105mm, height=40mm,
+    axis x line=middle,
+     x axis line style={-},
+     % ymode=log,
+     % xlabel={Wellenlänge (\textmu m)},
+      ylabel={rel. Frequenz (kHz)}
+      ]
+
+      \addplot+[
+        only marks,
+        mark=*,
+        error bars/.cd,
+          y dir=both,
+          y explicit
+      ] table[
+        col sep=comma,
+        x expr=\coordindex,
+        y index=0,
+        y error index=1
+      ] {\currfiledir data/fig4_data_8S.csv};
+     
+    \end{axis}
+\end{tikzpicture}
+
+%\end{document}
+
+

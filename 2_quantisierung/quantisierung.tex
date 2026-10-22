@@ -1,4 +1,4 @@
-\renewcommand{\lastmod}{22. September 2026}
+\renewcommand{\lastmod}{20. Oktober 2026}
 \renewcommand{\chapterauthors}{Markus Lippitz}
 
 \chapter{Quantisierung}
@@ -212,7 +212,7 @@ Auf das Metall trifft Licht der Frequenz $\nu$. Jedes Photon hat dabei die Energ
 
  \begin{marginfigure}
     \includegraphics[width=\textwidth]{\currfiledir sketch/PE_Vstop.png}
-    \caption{Stop-Spannung als Funktion der Frequenz $\nu$ für 3 verschiedene Metalle.}
+    \caption{Stop-Spannung als Funktion der Frequenz $\nu$ für 3 verschiedene Metalle. Aus der Steigung ergibt sich zusammen mit der Elementarladung $e$ die Planck'sche Konstante $h$.}
 \end{marginfigure}
 
 
@@ -294,13 +294,13 @@ Dieses \emph{Plancksche Strahlungsgesetz} beschreibt die Schwarzkörperstrahlung
     \caption{Schwarzkörperspektren in linearer und logarithmischer Darstellung.}
 \end{marginfigure}
 
-\paragraph*{Nebenbemerkung} Heute bezeichnet man Photonen als Bosonen, also als Quantenteilchen mit ganzzahligem Spin, die der Bose-Einstein-Statistik unterliegen. Für solche Teilchen gilt anstelle der Boltzmann-Statistik die Besetzungswahrscheinlichkeit
+\paragraph*{Nebenbemerkung} Heute bezeichnet man Photonen als Bosonen, also als Quantenteilchen mit ganzzahligem Spin, die der Bose-Einstein-Statistik unterliegen. Für solche Teilchen gilt anstelle der Boltzmann-Statistik die mittlere Besetzungszahl
 \begin{equation}
-   p_{BE}(E) = \frac{1}{Z} \, \frac{1}{e^{\frac{E}{k_b T}} -1}  \quad .
+   \braket{n_{BE}(E)} =  \frac{1}{e^{\frac{E}{k_b T}} -1}  \quad .
 \end{equation}
-Damit kann das Spektrum als Zustandsdichte mal Besetzungswahrscheinlichkeit mal Energie pro Photon geschrieben werden, d.h. 
+Damit kann das Spektrum als Zustandsdichte mal Besetzungszahl mal Energie pro Photon geschrieben werden, d.h. 
 \begin{equation}
-   w(\nu) d\nu = \frac{8 \pi \nu^2}{c^3} \, h \nu \, p_{BE}(h\nu) \, d\nu   \quad .
+   w(\nu) d\nu = \frac{8 \pi \nu^2}{c^3} \, h \nu \, \braket{n_{BE}(h\nu)} \, d\nu   \quad .
 \end{equation}
 
 
