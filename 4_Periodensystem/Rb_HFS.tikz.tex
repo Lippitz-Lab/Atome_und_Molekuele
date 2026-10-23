@@ -1,0 +1,33 @@
+%  \documentclass{standalone}
+%   \input{../tikz_header}
+
+%  \begin{document}
+
+ \begin{tikzpicture}
+
+  \begin{axis}
+    [font=\footnotesize,
+      %ymin = 0, ymax = 766, 
+      xmin=-3.5, xmax=5,
+     % xmax=10,
+    %xtick=\empty,  
+    width=105mm, height=45mm,
+    %axis x line=middle,
+    % x axis line style={-},
+     % ymode=log,
+      ylabel={Absorption (willk.E.)},
+      xlabel={rel. Frequenz (GHz)}
+      ]
+
+      \addplot[no markers] table[
+        col sep=comma,
+        x expr=\thisrowno{0}/1000,
+        y index=1,
+      ] {\currfiledir data/RB_spectrum.csv};
+     
+    \end{axis}
+\end{tikzpicture}
+
+%\end{document}
+
+
