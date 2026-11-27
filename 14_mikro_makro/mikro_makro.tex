@@ -1,10 +1,9 @@
 \renewcommand{\chapterauthors}{Markus Lippitz}
-\renewcommand{\lastmod}{16. September 2026}
+\renewcommand{\lastmod}{27. November 2026}
 
 \chapter{Mikroskopische und makroskopische Beschreibung}
 % der dielektrische Eigenschaften von Molekülen
 
-\label{chap:4_diel}
 
 
 \section{Ziele}
@@ -12,26 +11,39 @@
 \begin{itemize}
 \item Sie können die Phänomene erklären und durch einfache Modelle beschreiben, die in den  dielektrischen Eigenschaften von Molekülen zu finden sind, beispielsweise diese dielektrische Funktion von Wasser. % (siehe auch Pluto-Skript\pluto{water}).
 
+\item Sie können die Raman-Streuung im Dipol-Modell und als inelastische Streuung an einem virtuellen Zustand erklären.
+
 
 \end{itemize}
+
+
+\section{Überblick}
+
+Im Teil zur Molekülphysik haben wir verschiedene mikroskopische Modelle besprochen, mit denen sich Rotations-, Schwingungs- und elektronische Übergänge beschreiben lassen. Dabei wurde die Quantenmechanik durch das Korrespondenzprinzip integriert. Sie haben jedoch bereits im zweiten Semester gelernt, dass sich Materie auch als Dielektrikum beschreiben lässt, beispielsweise im Rahmen der Maxwell-Gleichungen. In diesem Kapitel wollen wir diese beiden Beschreibungen miteinander verbinden. Wie hängt die dielektrische Funktion  $\epsilon(\nu)$ mit den mikroskopischen Eigenschaften von Molekülen zusammen, die wir in den letzten Kapiteln besprochen haben? Selbstverständlich müssen beide Ansätze zum gleichen Ergebnis führen.
+
+Ein weiteres Beispiel für den Vergleich mikroskopischer und makroskopischer Prozesse ist die Raman-Streuung. Auch hierfür kann man sowohl ein quantenmechanisches als auch ein klassisches Modell aufstellen. Die Raman-Streuung ist ein Effekt, der bei Schwingung von Molekülen  ohne Variation des Dipol-Moments  auftritt, also beispielsweise in homonuklearen Molekülen. Diese Moleküle zeigen kein IR-Schwingungs-Spektrum, aber ein Schwingungs-Raman-Spektrum.
+
+
 
 \begin{figure}
 \inputtikz{\currfiledir fig_water}
 \caption{Dielektrische Funktion $\epsilon = \epsilon' - i \, \epsilon''$ von flüssigem Wasser (\cite{Segelstein_water} via 
- \href{https://refractiveindex.info/?shelf=main&book=H2O&page=Segelstein}{refractiveindex.info}). Der niederfrequente Bereich unterhalb von $\bar{\nu} = 30$~cm$^{-1}$ ist um den Faktor 20 reduziert dargestellt. }
-\label{fig:diel_water}
+ \href{https://refractiveindex.info/?shelf=main&book=H2O&page=Segelstein}{refractiveindex.info}). Der niederfrequente Bereich unterhalb von $\bar{\nu} = 30$~cm$^{-1}$ ist um den Faktor 20 reduziert dargestellt. Das Spektrum überdeckt mehr als 6 Größenordnungen im Frequenzbereich und ist mit einem einzigen Gerät nicht  messbar. Die niedrigsten Frequenzen liegen im Bereich von Mikrowellen, benutzt also Techniken aus dem Radio- und Radar-Bereich. Der mittlere Frequenzbereich ist infrarotes Licht, der hohe sichtbares bis ultraviolettes Licht.
+\label{fig:diel_water}}
 
 %D. J. Segelstein. The complex refractive index of water, Master Thesis (1981)
 %https://refractiveindex.info/?shelf=main&book=H2O&page=Segelstein
 % http://hdl.handle.net/10355/11599 
 \end{figure}
 
-\section{Wie misst man das ?}
 
-Das oben gezeigte Spektrum überdeckt mehr als 6 Größenordnungen im Frequenzbereich und ist mit einem einzigen Gerät nicht  messbar. Die niedrigsten Frequenzen liegen im Bereich von Mikrowellen, benutzt also Techniken aus dem Radio- und Radar-Bereich. Der mittlere Frequenzbereich ist infrarotes Licht, der hohe sichtbares bis ultraviolettes Licht. Wir werden die verschiedenen spektroskopischen Methoden in den folgenden Kapiteln besprechen.
+% \section{Wie misst man das ?}
+
+% Das hier gezeigte Spektrum überdeckt mehr als 6 Größenordnungen im Frequenzbereich und ist mit einem einzigen Gerät nicht  messbar. Die niedrigsten Frequenzen liegen im Bereich von Mikrowellen, benutzt also Techniken aus dem Radio- und Radar-Bereich. Der mittlere Frequenzbereich ist infrarotes Licht, der hohe sichtbares bis ultraviolettes Licht.
+% % Wir werden die verschiedenen spektroskopischen Methoden in den folgenden Kapiteln besprechen.
 
 
-Die Wellenzahl $\bar{\nu} = 1 / \lambda =\nu / c =  E / (h c)$ (eigentlich immer angegeben in der Einheit 1/cm) ist eine Maß für die  \emph{Frequenz} oder \emph{Energie}. Dieses Maß in der Spektroskopie sehr weit verbreitet ist, weil es proportional zur Energie ist (und damit das Reziproke der Wellenlänge umgeht), aber gleichzeitig nahe an der praktischen, intuitiven Größe 'Wellenlänge'.
+%Die Wellenzahl $\bar{\nu} = 1 / \lambda =\nu / c =  E / (h c)$ (eigentlich immer angegeben in der Einheit 1/cm) ist eine Maß für die  \emph{Frequenz} oder \emph{Energie}. Dieses Maß in der Spektroskopie sehr weit verbreitet ist, weil es proportional zur Energie ist (und damit das Reziproke der Wellenlänge umgeht), aber gleichzeitig nahe an der praktischen, intuitiven Größe 'Wellenlänge'.
 
 
 
@@ -87,10 +99,8 @@ geschrieben, mit der relativen Permittivität\sidenote{Vorsicht, hier gibt es ve
 \end{equation}
 Zum einen muss der Polarisation-Vektor nicht unbedingt in die Richtung des elektrischen Feldes zeigen. Dies macht die $\chi^{(n)}$ zu Tensoren $(n+1)$ter Stufe und führt beispielsweise zu Doppelbrechung. Zum anderen muss der Zusammenhang zwischen Feld und Polarisation nicht unbedingt linear sein, wodurch verschieden Taylor-Koeffizienten notwendig werden. Dies ist Thema der nichtlinearen Optik.
 
-In diesem Kapitel betrachten wir allgemeine, einfache Aussagen über die dielektrische Funktion $\epsilon$.
-Das Thema der folgenden Kapitel ist, wie man aus Vermessung von $\epsilon$ Aussagen über den Aufbau  von Molekülen, insbesondere über die Parameter des Bindungspotentials machen kann.
 
-
+In diesem Kapitel verbinden wir die Aussagen über $\epsilon(\omega)$ mit den mikroskopischen Eigenschaften von Molekülen, die wir in den letzten Kapiteln besprochen haben.
 
 
 
@@ -107,7 +117,7 @@ mit der Polarisierbarkeit $\alpha$ und dem Feld am Ort der Ladungen $\mathbf{E}_
 \begin{equation}
  \mathbf{P} = N \, \alpha \, \mathbf{E}_\text{lokal} =  \frac{\rho \, N_A } {M} \, \alpha \, \mathbf{E} \label{eq:diel_pind}
 \end{equation}
-mit der Teilchenzahldichte $N$, dem Molekulargewicht $M$, der (Masse-)DIchte $\rho$ und Avogadro-Konstanten $N_A$. Mit Gl \ref{eq:diel_p_lin} erhält man so
+mit der Teilchenzahldichte $N$, dem Molekulargewicht $M$, der (Masse-)Dichte $\rho$ und Avogadro-Konstanten $N_A$. Mit Gl \ref{eq:diel_p_lin} erhält man so
 \begin{equation}
  \epsilon = 1 +  \frac{\rho \, N_A } {M \, \epsilon_0} \, \alpha   \quad .
 \end{equation}
@@ -128,7 +138,7 @@ Wir betrachten hier die Lorentz-Methode. Alle Moleküle zusammen werden als  ein
 \begin{equation}
 \mathbf{E}_\text{lokal} = \mathbf{E} + \frac{1}{3 \, \epsilon_0} \, \mathbf{P} \quad . \label{eq:diel_local_field_correction}
 \end{equation}
-Damit können wird dann mit Gl.\ref{eq:diel_pind} das induzierte Dipolmoment berechnen
+Damit können wir dann mit Gl.\ref{eq:diel_pind} das induzierte Dipolmoment berechnen
 \begin{align}
  \mathbf{P} = N \, \alpha \, \mathbf{E}_\text{lokal} =&
    \frac{\rho \, N_A }{M} \, \alpha \, \left( \mathbf{E} + \frac{1}{3 \, \epsilon_0} \, \mathbf{P} \right)   \\
@@ -192,24 +202,13 @@ _0} \,  \left( \alpha  + \frac{|\mathbf{p} |^2}{3 \, k_B \, T}  \right) \quad .
  
 Bisher haben wir nur statische elektrische Felder betrachtet. Nun wollen wir auch Licht, also elektromagnetische Felder bei  höheren, optischen Frequenzen  betrachten. Die dielektrische 'Konstante' $\epsilon$ ist dann nicht mehr konstant, sondern eine dielektrische Funktion der Frequenz, also $\epsilon(\nu)$. Welche Frequenzen sind 'hoch'? Bei welchen Frequenzen erwarten wir, dass Verschiebungs- und Orientierungspolarisation nicht mehr mit kommen?
 
-\paragraph{Orientierungspolarisation} Die Orientierung des Moleküls im Feld ist eine Drehbewegung. Diese Bewegungen werden bei der Rotationsspektroskopie im nächsten Kapitel detaillierter behandelt werden. Hier greifen wir vor. Der Drehimpuls $L$ ist in der Quantenmechanik quantisiert. Sei
-\begin{equation}
-1 \hbar = L = J \, \omega = m_\text{red} \, R^2 \, \omega
-\end{equation}
-mit dem Trägheitsmomnet $J$, der Kreisfrequenz $\omega$ und der reduzierten Masse 
- $m_\text{red}$ sowie dem Bindungsabstand $R$ in einem angenommenen zwei-atomigen Molekül. Für das Molekül HCl gilt $R = 1.28$~\AA\ und $m_\text{red} \approx m_H = 1$~u. Damit ergibt sich eine Frequenz $\nu = 628$ GHz, also im Mikrowellen-Bereich. Oft wird dies auch geschrieben als Wellenzahl $\bar{\nu} = 1 /\lambda \approx 10$~cm$^{-1}$.
+\paragraph{Orientierungspolarisation} Die Orientierung des Moleküls im Feld ist eine Drehbewegung. 
+Die makroskopische Orientierungspolarisation entspricht also der Rotationsspektroskopie. Typische Frequenzen liegen im Bereich von $10 \cdots 1000$ GHz, also im Bereich von Mikrowellen, oder  $\bar{\nu} = 1 /\lambda \approx 10$~cm$^{-1}$.
  
-\paragraph{Verschiebung der Kerne} Bei der Verschiebungspolarisation können sich zunächst einmal die Kerne bzw. Ionen gegeneinander bewegen. Dies ist Thema der Schwingungsspektroskopie, und wieder greifen wir vor. Zwei Atome seien im Gleichgewicht  im Bindungs-Abstand $R_0$. Wir nehmen an, die Rückstellkraft in diesem Gleichgewicht sein allein die Coulomb-Kraft des einen Kerns auf den anderen, also 
-\begin{equation}
-F = \frac{1}{4 \pi \epsilon_0} \, \frac{e^2}{R^2} \quad .
-\end{equation}
-Die Federkonstante $k$ ist dann die Ableitung dieser Kraft nach $R$. Für das Molekül HCl mit einem Gleichgewichts-Abstand $R_0 = 1.2$~\AA\ ergibt sich $k = 220$~N/m. Die Eigenfrequenz der Schwingung  ist $\nu = (1/2\pi) \, \sqrt{k/m_\text{red}} = 58$~THz mit der reduzierten Masse von oben. Dies entspricht einer Wellenlänge von $\lambda = 5.12$~\textmu m, also im Infraroten, und einer Wellenzahl $\bar{\nu} = 2000$~cm$^{-1}$.
+\paragraph{Verschiebung der Kerne} Bei der Verschiebungspolarisation können sich zunächst einmal die Kerne bzw. Ionen gegeneinander bewegen. Dies ist die Schwingungsspektroskopie, die im Infraroten liegt, also bei Frequenzen von $10 \cdots 100$ THz, oder $\bar{\nu} = 300 \cdots 3000$~cm$^{-1}$.
 
-\paragraph{Verschiebung der Elektronenwolke} Wenn es zu einer Resonanz in der Verschiebung der Elektronenwolke kommt, dann entspricht dies einer elektronischen Anregung, also einem quantenmechanischen Übergang zwischen zwei Elektronen-Orbitalen. Auch dies wird uns in einem der folgenden Kapitel beschäftigen. Wir schätzen hier die Übergangsenergie analog zu atomaren Übergängen ab
-\begin{equation}
-  h \nu = hc \, R_H \, \left( \frac{1}{n^2} - \frac{1}{m^2} \right) \quad .
-\end{equation}
-Für Atome liegt die Frequenz $\nu$ im Bereich von $10^{15}$~Hz $= 1$~PHz. Bei Molekülen liegt sie etwas niedriger, also $\nu \approx 10^{14} \cdots 10^{15}$~Hz, also $100 \cdots 1000$~THz.
+
+\paragraph{Verschiebung der Elektronenwolke} Wenn es zu einer Resonanz in der Verschiebung der Elektronenwolke kommt, dann entspricht dies einer elektronischen Anregung, also einem quantenmechanischen Übergang zwischen zwei Elektronen-Orbitalen. Für Atome liegt die Frequenz $\nu$ im Bereich von $10^{15}$~Hz $= 1$~PHz. Bei Molekülen liegt sie etwas niedriger, also $\nu \approx 10^{14} \cdots 10^{15}$~Hz, also $100 \cdots 1000$~THz.
 
 
 \section{Lorentz-Oszillator-Modell}
@@ -234,16 +233,16 @@ Die makroskopische Polarisation $P$ ist die Summe über alle mikroskopische Pola
 P(t) = N \, e \,x(t) =  (\epsilon -1 ) \epsilon_0 \, E_0 e^{+ i \omega t}
 = \chi \epsilon_0 E(t) \quad .
 \end{equation}
-Damit ergibt sich die dielektrische Funktion
+Damit ergibt sich die dielektrische Funktion 
 \begin{equation}
-\epsilon(\omega) = 1 + N \alpha = 1 +\frac{N e^2}{\epsilon_0} \frac{1}{m (\omega_0^2  - \omega^2) + i \gamma \omega} = \epsilon' - i \epsilon'' \quad .
+\epsilon(\omega) = 1 + \frac{N \alpha}{\epsilon_0} = 1 +\frac{N e^2}{\epsilon_0} \frac{1}{m (\omega_0^2  - \omega^2) + i \gamma \omega} = \epsilon' - i \epsilon'' \quad .
 \end{equation}
-Man beachten das per Konvention negative Vorzeichen des Imaginärteils $\epsilon''$. Explizit sind Real- und Imaginärteil
+Man beachten das per Konvention\sidenote{Die hier benutzte Konvention der Vorzeichen ist die in der Physik übliche, ausgehend von der Zeitabhängigkeit $e^{+ i \omega t}$. In der eher ingenieurwissenschaftlichen Literatur findet sich aber genauso oft auch die Zeitabhängigkeit $e^{- i \omega t}$. Dies führt zu komplex-konjugierten Gleichungen.} negative Vorzeichen des Imaginärteils $\epsilon''$. Explizit sind Real- und Imaginärteil
 \begin{align}
  \epsilon' = & 1 + \frac{N e^2}{\epsilon_0} \frac{ m (\omega_0^2  - \omega^2)}{m^2 (\omega_0^2  - \omega^2)^2 +  \gamma^2 \omega^2}  \\
   \epsilon'' = &  \frac{N e^2}{\epsilon_0} \frac{ \gamma \omega }{m^2 (\omega_0^2  - \omega^2)^2 +  \gamma^2 \omega^2}  \quad .
 \end{align}
-Für den  komplexwertige\sidenote{Oft wird nicht zwischen $n$ und $\tilde{n}$ unterschieden und $n$ selbst ist komplexwertig.} Brechungsindex\sidenote{Die hier benutzte Konvention der Vorzeichen ist die in der Physik übliche, ausgehend von der Zeitabhängigkeit $e^{+ i \omega t}$. In der eher ingenieurwissenschaftlichen Literatur findet sich aber genauso oft auch die Zeitabhängigkeit $e^{- i \omega t}$. Dies führt zu komplex-konjugierten Gleichungen. } $\tilde{n} = n - i k$ gilt
+Für den  komplexwertige\sidenote{Oft wird nicht zwischen $n$ und $\tilde{n}$ unterschieden und $n$ selbst ist komplexwertig.} Brechungsindex $\tilde{n} = n - i k$ gilt
 \begin{align}
  \epsilon = & \tilde{n}^2 = (n - i k)^2 \\
   \epsilon' =& n^2 - k^2 \\
@@ -288,10 +287,10 @@ P(t) = \epsilon_0 \int_{-\infty}^{+\infty} \chi( \Delta t = t - t') \, E(t') \, 
 \end{equation}
 Die Polarisation $P$ jetzt, also zum Zeitpunkt $t$ hängt vom elektrischen Feld zu allen anderen Zeiten $t'$ ab. Wie stark die Felder eingehen, hängt nur vom zeitlichen Abstand $\Delta t$ ab. Die Kausalität verlangt, dass die Polarisation 'jetzt' nicht von Feldamplituden in der Zukunft abhängen darf. $\chi( \Delta t = t - t' < 0) $ muss daher Null sein. Damit ist die Suszeptibilität $\chi( \Delta t ) $ zwar komplexwertig, aber über die eine Hälfte des Zeitstrahls bekannt und zu Null festgelegt. Dies hat Konsequenzen für die Fouriertransformation, also für $\chi(\omega)$.
 
-Diese Konsequenzen lassen sich mit Hilfe der Funktionentheorie herleiten\sidenote{siehe auch Anhang A von \cite{Yariv1989}} und sind die Kramers-Kronig-Relationen. Es besteht folgender Zusammenhang zwischen Real- ($\chi'$) und Imaginärteil  ($\chi''$) der Suszeptibilität, wenn dieser der Kausalität gehorcht:
+Diese Konsequenzen lassen sich mit Hilfe der Funktionentheorie herleiten\sidenote{siehe auch Anhang A von \cite{Yariv1989}} und sind die Kramers-Kronig-Relationen. Es besteht folgender Zusammenhang zwischen Real- ($\chi'$) und Imaginärteil  ($\chi''$) der Suszeptibilität, wenn dieser der Kausalität gehorcht: 
 \begin{align}
  \chi'(\nu) = & \frac{2}{\pi} \, CH \int_0^\infty \frac{s  \, \chi''(s)}{s^2 - \nu^2} \, ds \\
- \chi''(\nu) = & \frac{2}{\pi}\,  CH \int_0^\infty \frac{\nu \, \chi'(s)}{\nu^2 - s^2} \, ds  \quad .
+ \chi''(\nu) = & \frac{2}{\pi}\,  CH \int_0^\infty \frac{\nu \, \chi'(s)}{s^2 - \nu^2 } \, ds  \quad .
  \label{eq:diel_KK}
 \end{align}
 $CH$ kennzeichnet dabei das Cauchy'sche Hauptwertintegral. Ähnliche Beziehung existieren auch für $\chi(\omega)$ und $\epsilon(\omega)$ sowie für alle anderen Größen, die der Kausalität unterliegen.
@@ -301,7 +300,7 @@ Es reicht also im Prinzip aus, den Realteil der Suszeptibilität $\chi(\omega)$ 
 
 \section{Demonstrationsexperiment zur anomalen Dispersion}
 
-Man kann die Lorentz-förmige Resonanz in einem Demonstrationsexperiment zeigen. Der Imaginärteil des dielektrischen Funktion Abb.~\ref{fig:diel_lorentz} bestimmt dier Absorption und somit die Linienform im Absorptionsspektrum von Atome oder Molekülen. Der Realteil bestimmt die Dispersion, also den Brechungsindex eines Mediums. Eine einfache Methode den Brechungsindex zu bestimmen ist ein Prisma aus dem zu untersuchenden Material. In einem Prisma ist die Ablenkung des Lichtstrahls proportional zum Unterschied des Brechungsindex innen vergleichen mit außen (eigentlich immer Luft $\approx$ Vakuum). Es muss aber auch die elektronische Resonanz in Abb.~\ref{fig:diel_multiple_lorentz} aus dem Ultravioletten ins Sichtbare verschoben werden. Im Experiment benutzt man dazu ein Prisma aus Natrium-Dampf. Die starke Absorption der Natrium-D-Linien bei etwa 589~nm Wellenlänge bewirkt einen gut sichtbaren Effekt. 
+Man kann die Lorentz-förmige Resonanz in einem Demonstrationsexperiment zeigen. Der Imaginärteil des dielektrischen Funktion Abb.~\ref{fig:diel_lorentz} bestimmt die Absorption und somit die Linienform im Absorptionsspektrum von Atome oder Molekülen. Der Realteil bestimmt die Dispersion, also den Brechungsindex eines Mediums. Eine einfache Methode den Brechungsindex zu bestimmen ist ein Prisma aus dem zu untersuchenden Material. In einem Prisma ist die Ablenkung des Lichtstrahls proportional zum Unterschied des Brechungsindex innen vergleichen mit außen (eigentlich immer Luft $\approx$ Vakuum). Es muss aber auch die elektronische Resonanz in Abb.~\ref{fig:diel_multiple_lorentz} aus dem Ultravioletten ins Sichtbare verschoben werden. Im Experiment benutzt man dazu ein Prisma aus Natrium-Dampf. Die starke Absorption der Natrium-D-Linien bei etwa 589~nm Wellenlänge bewirkt einen gut sichtbaren Effekt. 
 
 
 \begin{marginfigure}
@@ -317,14 +316,11 @@ In einem evakuierter Röhre wird Natrium-Dampf durch starkes Erhitzen von festem
 
 
 
-\section{Raman-Streuung: Ziele}
+\section{Raman-Streuung}
 
-\begin{itemize}
-\item Sie können die Raman-Streuung im Dipol-Modell und als inelastische Streuung an einem virtuellen Zustand erklären.
 
-\item Sie können das Raman-Spektrum einfacher Moleküle wie das untenstehende erklären und daraus Eigenschaften der Rotation und Vibration sowie des Kernspins berechnen.
+Nun zum zweiten beispiel in diesem Kapitel, der Raman-Streuung. Wir haben in den letzten Kapiteln  gesehen, dass Moleküle ohne permanentes Dipolmoment im THz-Absorptionsspektrum kein Rotationsspektrum zeigen. Moleküle ohne Variation des Dipol-Moments mit der Normal-Koordinate zeigen kein Vibrationsspektrum im Infraroten. Solche Moleküle sind trotzdem spektroskopierbar, nämlich über den Raman-Effekt.
 
-\end{itemize}
 
 \begin{figure}
 \inputtikz{\currfiledir fig_n2_raman}
@@ -332,12 +328,8 @@ In einem evakuierter Röhre wird Natrium-Dampf durch starkes Erhitzen von festem
 \end{figure}
 
 
-\section{Wie misst man das?}
 
-Moleküle ohne permanentes Dipolmoment (also beispielsweise homonukleare Moleküle) zeigen im THz-Absorptionsspektrum kein Rotationsspektrum. Moleküle ohne  Variation des Dipol-Moments mit der Normal-Koordinate zeigen kein Vibrationsspektrum im Infraroten. Solche
-Moleküle sind trotzdem spektroskopierbar, nämlich über den Raman-Effekt.
-
-Der Raman-Effekt\sidenote{nach Chandrasekhara Venkata Raman, 1888--1970} ist die \emph{inelastische} Streuung von Licht an Materie, bei der sich also die Frequenz des Lichts ändert. Dies ist im Gegensatz zur Rayleigh-Streuung, die die \emph{elastische} Streuung von Licht beschreibt. Nur wenige Photonen werden inelastisch gestreut. Der Effekt ist daher mit dem Auge nicht wahrzunehmen und man benötigt eine spektral schmale und intensive Lichtquelle, also einen Laser. Diesen scheint man auf bzw. durch die Probe.\sidenote{Wir diskutiere hier Raman-Spektroskopie an Gasen. Raman-Streuung an festen Proben wird aber ebenfalls sehr oft zur Charakterisierung von Materialien eingesetzt.} Im Gegensatz zu den Spektroskopie-Methoden, die wir bisher betrachtete haben, wird hier das Licht \emph{senkrecht zur Stahlrichtung} detektiert. So misst man nur gestreutes Licht, nicht direkt den Laser. In einem hochauflösenden Spektrometer findet man dann bei drei Frequenzbereichen Photonen
+Der Raman-Effekt\sidenote{nach Chandrasekhara Venkata Raman, 1888--1970} ist die \emph{inelastische} Streuung von Licht an Materie, bei der sich also die Frequenz des Lichts ändert. Dies ist im Gegensatz zur Rayleigh-Streuung, die die \emph{elastische} Streuung von Licht beschreibt. Nur wenige Photonen werden inelastisch gestreut. Der Effekt ist daher mit dem Auge nicht wahrzunehmen und man benötigt eine spektral schmale und intensive Lichtquelle, also einen Laser. Diesen scheint man auf bzw. durch die Probe.\sidenote{Wir diskutiere hier Raman-Spektroskopie an Gasen. Raman-Streuung an festen Proben wird aber ebenfalls sehr oft zur Charakterisierung von Materialien eingesetzt.} Im Gegensatz zu den Spektroskopie-Methoden, die wir bisher betrachtete haben, wird hier das Licht \emph{senkrecht zur Strahlrichtung} detektiert. So misst man nur gestreutes Licht, nicht direkt den Laser. In einem hochauflösenden Spektrometer findet man dann bei drei Frequenzbereichen Photonen
 \begin{itemize} \setlength{\itemsep}{0pt}
 \item bei der Laser-Frequenz $\bar{\nu}_\text{laser}$. Dies ist die elastische Rayleigh-Streuung.
 \item bei $\bar{\nu} < \bar{\nu}_\text{laser}$ inelastisch unter Energieverlust  gestreutes Licht. Dies nennt man Stokes-Linie. Sie ist etwa $10^{5}$ mal schwächer als die Rayleigh-Linie.
@@ -375,7 +367,7 @@ p_\text{ind}(t) = & \alpha(t) E(t) \\
 \Bigr\}  \quad .
 \nonumber
 \end{align}
-Das durch das oszillierende Dipolmoment abgestrahlte elektromagnetische Feld liefert wieder die Rayleigh-, jetzt aber auch die Stoks- und Anti-Stokes-Linie.
+Das durch das oszillierende Dipolmoment abgestrahlte elektromagnetische Feld liefert wieder die Rayleigh-, jetzt aber auch die Stokes- und Anti-Stokes-Linie.
 
 Allgemein gilt, auch nach 'moderner' Rechnung, dass Schwingungsmoden dann Raman-aktiv sind, wenn die  Polarisierbarkeit von $R$ abhängt, also 
 \begin{equation}
@@ -411,7 +403,7 @@ Was passiert mit Photonen unpassender Frequenz? Diese können nicht absorbiert w
 \begin{equation}
 \Delta E \cdot \Delta t \ge \hbar \quad .
 \end{equation}
-Wenn die Zeitdauer $\Delta t $ nur klein genug ist, dann muss die Energie-Unschärfe $\Delta E $ sehr groß werden. Für sehr kurze Zeiten kann man sozusagen gar nicht wissen, ob das Photon die passende Energie hat. Das kann man quantenmechanisch korrekt mit der Dichtmatrix formulieren. Für uns reicht hier, dass auch 'unpassende' Photonen mit diskreten Niveaus in Atomen oder Molekülen wechselwirken können, wenn auch nur für sehr kurze Zeit, wenige Femtosekunden für sichtbares Licht.
+Wenn die Zeitdauer $\Delta t $ nur klein genug ist, dann muss die Energie-Unschärfe $\Delta E $ sehr groß werden. Für sehr kurze Zeiten kann man sozusagen gar nicht wissen, ob das Photon die passende Energie hat. Das kann man quantenmechanisch korrekt mit der Dichtmatrix  oder als Zwischenzustände der Störungsrechung zweiter Ordnung formulieren. Für uns reicht hier, dass auch 'unpassende' Photonen mit diskreten Niveaus in Atomen oder Molekülen wechselwirken können, wenn auch nur für sehr kurze Zeit, wenige Femtosekunden für sichtbares Licht.
 
 \begin{marginfigure}
 \inputtikz{\currfiledir lorentz_oszillator_copy}
@@ -419,7 +411,7 @@ Wenn die Zeitdauer $\Delta t $ nur klein genug ist, dann muss die Energie-Unsch�
 \end{marginfigure}
  
 
-Ein zweiter Gesichtspunkt kommt vom Lorentz-Oszillator aus Kapitel \ref{chap:4_diel}. Wir können diskrete atomare Übergänge als Lorentz-Oszillator beschreiben. Die Absorptionslinie hat das eben die bekannte Lorentz-Form. Sie fällt sehr schnell ab, wenn $| \omega  - \omega_0 |$ groß wird. Der Oszillator hat aber auch einen dispersiven Anteil, der den Realteil des Brechungsindexes beschreibt. Dieser fällt viel langsamer ab als der absorptive. Fern von der Resonanz ist er also wichtiger. Wir können uns ein Atom / Molekül fern von der Resonanz als ein kleines Volumen mit einem etwas von Vakuum verschiedene Brechungsindex vorstellen, das aber nicht absorbiert. Solch eine Brechungsindex-Variation führt aber zu Streuung von Licht.
+Ein zweiter Gesichtspunkt kommt vom Lorentz-Oszillator. Wir können diskrete atomare Übergänge als Lorentz-Oszillator beschreiben. Die Absorptionslinie hat das eben die bekannte Lorentz-Form. Sie fällt sehr schnell ab, wenn $| \omega  - \omega_0 |$ groß wird. Der Oszillator hat aber auch einen dispersiven Anteil, der den Realteil des Brechungsindexes beschreibt. Dieser fällt viel langsamer ab als der absorptive. Fern von der Resonanz ist er also wichtiger. Wir können uns ein Atom / Molekül fern von der Resonanz als ein kleines Volumen mit einem etwas von Vakuum verschiedene Brechungsindex vorstellen, das aber nicht absorbiert. Solch eine Brechungsindex-Variation führt aber zu Streuung von Licht.
 
 \begin{marginfigure}%[-50mm]
 \inputtikz{\currfiledir fig_raman_states}
@@ -433,7 +425,7 @@ Nach diesen Vorüberlegungen können wir das Zustandsdiagramm für den Raman-Eff
 
 Damit lassen sich verschiedene Aspekte des Raman-Effekts erklären: er ist sehr schwach, weil zwei Photonen quasi gleichzeitig ($\Delta t \approx 1$~fs) wechselwirken müssen. Die Intensität der Linien ist proportional zur Besetzung der Ausgangs-Schwingungszustände, also entsprechend einem Boltzmann-Faktor
 \begin{equation}
-\frac{I_\text{anti-Stokes}}{I_\text{Stokes}} = 
+\frac{I_\text{anti-Stokes}}{I_\text{Stokes}} \propto 
 \frac{N_{\nu = 1}}{N_{\nu = 0}} =
  e^{- \frac{\hbar \omega_\text{vib}}{k_b T}} \quad .
 \end{equation}

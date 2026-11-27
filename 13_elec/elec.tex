@@ -1,5 +1,5 @@
 \renewcommand{\chapterauthors}{Markus Lippitz}
-\renewcommand{\lastmod}{13. Dezember 2021}
+\renewcommand{\lastmod}{27. November 2026}
 
 
 \chapter{Spektroskopie der elektronischen Übergänge}
@@ -24,7 +24,8 @@
 
 \section{Überblick}
 
-Von den in Kapitel \ref{chap:4_diel} diskutierten Formen der Anregung von Molekülen haben wir bis hier die Rotationsanregung mit der Quantenzahl $J$ und die Schwingungsanregung mit der Quantenzahl $\nu$ diskutiert. Nun kommt die ebenfalls schon in Kapitel  \ref{chap:4_diel} angesprochene elektronische Anregung hinzu. Es kann sich nun also auch die Wellenfunktion der Elektronen ändern. Die Gesamtenergie ist die Summe über die Energie in der Rotation, der Vibration und der im elektronischen System. Bei optischen Übergängen, also der Absorption und Emission von Licht, ändern sich damit potentiell diverse Quantenzahlen. Allerdings sind die drei Beiträge energetisch sehr unterschiedlich. Wenn der elektronische Anteil erfasst werden soll, dann können die anderen beiden nicht und nicht vollständig aufgelöst werden.\sidenote{Die relative Auflösung eines Spektrometers liegt im Bereich von etwa $10^{-4}$.} Insbesondere die Rotationsstruktur erscheint zu 'Banden' zusammengefasst.
+Bislang haben wir  die Rotationsanregung mit der Quantenzahl $J$ und die Schwingungsanregung mit der Quantenzahl $\nu$ diskutiert, die es bei Atomen nicht gibt. Nun kommt die  elektronische Anregung hinzu, die analog zu der in Atomen ist. Es kann sich nun also auch die Wellenfunktion der Elektronen ändern. Die Gesamtenergie ist die Summe über die Energie in der Rotation, der Vibration und der im elektronischen System. Bei optischen Übergängen, also der Absorption und Emission von Licht, ändern sich damit potentiell diverse Quantenzahlen. Allerdings sind die drei Beiträge energetisch sehr unterschiedlich. Wenn der elektronische Anteil erfasst werden soll, dann können die anderen beiden nicht und nicht vollständig aufgelöst werden.\sidenote{Die relative Auflösung eines Spektrometers liegt im Bereich von etwa $10^{-4}$.} Insbesondere die Rotationsstruktur erscheint zu 'Banden' zusammengefasst.
+
 
 
 
@@ -33,9 +34,9 @@ Von den in Kapitel \ref{chap:4_diel} diskutierten Formen der Anregung von Molek�
 
 Es ist hilfreich, sich zu überlegen, wie das Lichtspektrum wirklich gemessen wird. Ein Lichtstrahl wird gebeugt, typischerweise an einem Gitter. Als Funktion des Dispersionswinkels misst man die Lichtintensität, indem man Photonen in Elektronen umwandelt, entweder in einer CCD-Kamera oder einer Photodiode. Die Signalamplitude ist also proportional zur Photonenrate, nicht zur Leistung oder zur Energie pro Photon.
 
-Die Auflösung eines Gitterspektrometers wird durch die Breite der CCD-Pixel, die Größe der Diode oder des Eingangsspalts, durch die Größe eines monochromatischen Fokus oder einer Kombination aus allen bestimmt. In allen Fällen ist sie jedoch über das Spektrum konstant, wenn es in der Wellenlänge gemessen wird. Die natürliche Einheit eines Gitterspektrometers ist die Wellenlänge, nicht die Frequenz. Die reziproke Beziehung zwischen Wellenlänge und Frequenz führt zu 
+Die Auflösung eines Gitterspektrometers wird durch technische Größen wie die Breite der CCD-Pixel, die Größe der Diode oder des Eingangsspalts, durch die Größe eines monochromatischen Fokus oder einer Kombination aus allen limitiert. In allen Fällen ist diese Grenze jedoch über das Spektrum konstant, wenn es in der Wellenlänge gemessen wird. Die natürliche Einheit eines Gitterspektrometers ist die Wellenlänge, nicht die Frequenz. Die reziproke Beziehung zwischen Wellenlänge und Frequenz führt zu 
 \begin{equation}
- \Delta \nu = \nu_2 - \nu_2 = \frac{c}{\lambda_2} - \frac{c}{\lambda_1}  = c \frac{\lambda_1 - \lambda_2}{\lambda_1 \lambda_2} \approx \frac{c}{\lambda^2} \, \Delta \lambda \quad .
+ \Delta \nu = \nu_2 - \nu_1 = \frac{c}{\lambda_2} - \frac{c}{\lambda_1}  = c \frac{\lambda_1 - \lambda_2}{\lambda_1 \lambda_2} \approx \frac{c}{\lambda^2} \, \Delta \lambda \quad .
 \end{equation}
 Im Frequenzbereich ist die spektrale Auflösung also nicht konstant, sondern proportional zu $\nu^2$. Bei der Konvertierung eines Datensatzes vom Wellenlängenbereich in den Frequenzbereich werden also nicht nur die $x$-Werte, sondern auch die $y$-Werte konvertiert. Das Integral oder die Gesamtzahl der Photonen muss gleich bleiben.
 \begin{equation}
@@ -169,10 +170,10 @@ was eine Poisson-Verteilung des Mittelwertes $S$ ist.  Der stärkste Übergang i
   \caption{Poisson-Verteilungen}
 \end{figure}
 
-%Der Debye-Waller-Faktor $D$ gibt das Verhältnis der kohärent gestreuten Welle zu allen Streuprozessen an. Bei Molekülen entspricht dies der Amplitude der 0--0-Linie zum Integral über die gesamte Bande. Da die Summe über alle Franck-Condon-Faktoren zum gleichen Endzustand eins ist, erhalten wir
-%\begin{equation}
-% D =  | \braket{ \chi_0 | \chi_0 } | ^2 = \exp(-S)
-%\end{equation}
+Der Debye-Waller-Faktor $D$ gibt das Verhältnis der kohärent gestreuten Welle zu allen Streuprozessen an. Bei Molekülen entspricht dies der Amplitude der 0--0-Linie zum Integral über die gesamte Bande. Da die Summe über alle Franck-Condon-Faktoren zum gleichen Endzustand eins ist, erhalten wir
+\begin{equation}
+D =  | \braket{ \chi_0 | \chi_0 } | ^2 = \exp(-S)
+\end{equation}
 
 \section{Spin-Auswahlregeln und Termschema}
 
@@ -186,9 +187,9 @@ Da die Spin-Wellenfunktionen orthogonal aufeinander sind, dürfen sich bei einem
  \Delta S = 0 \quad .
 \end{equation}
 Übergänge finden nur innerhalb eines 'Systems' statt, also nur zwischen  Singulett-Zuständen und nur zwischen   Triplett-Zuständen.
-Störungen wie beispielsweise die Spin-Bahn-Kopplung können diese Regel aufweichen. Man spricht dann von 'intersystem crossing'.
+Störungen wie beispielsweise die Spin-Bahn-Kopplung können diese Regel aufweichen. Man spricht  von 'intersystem crossing', wenn ein strahlungsloser Übergang zwischen Zuständen unterschiedlicher Multiplizität stattfindet. Die Übergangsrate ist dann aber deutlich kleiner als bei erlaubten Übergängen.
 
-In Kapitel \ref{chap:MO-teil2} hatten wir die Termschema zur Bezeichnung der Elektronen-Orbitale in der Form  $^3\Sigma_g^- $ eingeführt. Dies war in dieser Form nur für zweiatomige Moleküle möglich. Allgemein bezeichnet man die Zustände daher mit S für Singulett und T für Triplett und nummeriert sie mit der Energie aufsteigend durch. Der Grundzustand ist typischerweise ein Singulett, also S0. Fluoreszenz ist der Übergang S1 nach S0. Der Übergang T1 nach S0 ist Spin-verboten. Dies bedeutet aber nur, dass die Übergangsrate von etwa 1/ns auf 1/\textmu s bis 1/s abfällt. Solche Strahlung nennt man Phosphoreszenz. Lumineszenz ist der Oberbegriff für beides. 
+Man bezeichnet  die Zustände  mit S für Singulett und T für Triplett und nummeriert sie mit der Energie aufsteigend durch. Der Grundzustand ist typischerweise ein Singulett, also S0. Fluoreszenz ist der Übergang S1 nach S0. Der Übergang T1 nach S0 ist Spin-verboten. Dies bedeutet aber nur, dass die Übergangsrate von etwa 1/ns auf 1/\textmu s bis 1/s abfällt. Solche Strahlung nennt man Phosphoreszenz. Lumineszenz ist der Oberbegriff für beides. 
 
 Unter Umständen überlappen hoch angeregte Schwingungsniveaus eines elektronisch niedrigen Zustands mit niedrigen Schwingungsniveaus eines höher angeregten Zustands gleicher Multiplizität\sidenote{gleicher Spin-Quantenzahlen}. In solchen Fällen kann der höhere elektronische Zustand in den niedrigeren übergehen. Diesen Prozess nennt man 'internal conversion'.
 
@@ -197,7 +198,7 @@ Unter Umständen überlappen hoch angeregte Schwingungsniveaus eines elektronisc
 
 Fluoreszenz bezeichnet den Prozess, in dem ein Photon von einem Molekül emittiert wird. Dabei geht das Molekül von einem angeregten elektronischen Zustand in einen niedrigeren Zustand über. Der Prozess wird durch die selben Franck-Condon-Faktoren bestimmt und auch hier sind die Übergänge 'senkrecht', also bei unverändertem Kern-Kern-Abstand $R$.
 
-Allerdings ist die Kopplung der Elektronen an das Lichtfeld ein schwacher Prozess. Dies hat bei der Absorption keinen besonderen Einfluss. Wenn kein Photon absorbiert wird, dann passiert eben nichts und das Molekül verbliebt weiter im Grundzustand mit $\nu = 0$. Vor der Emission ist das Molekül allerdings potentiell in einem Zustand mit $\nu > 0$. In einem solchen Fall kann das Molekül Energie abgeben und in den Schwingungs-Grundzustand des elektronisch angeregten Zustand relaxieren. Die Energie geht in diesen Fällen entweder an die Umgebung oder an andere Schwingungsmoden des Moleküls. In jedem Fall sind diese strahlungslosen Übergänge hin zu $\nu = 0$ etwa um den Faktor 1000 schneller als die Emission eines Photons\sidenote{1 Prozess pro 1 ps vergleichen mit 1 Prozess pro 1 ns}. Fluoreszenz-Emission geschieht daher immer aus dem Zustand $\nu = 0$. Dies ist die Regel von Kasha.
+Allerdings ist die Kopplung der Elektronen an das Lichtfeld ein schwacher Prozess. Dies hat bei der Absorption keinen besonderen Einfluss. Wenn kein Photon absorbiert wird, dann passiert eben nichts und das Molekül verbleibt weiter im Grundzustand mit $\nu = 0$. Vor der Emission ist das Molekül allerdings potentiell in einem Zustand mit $\nu > 0$. In einem solchen Fall kann das Molekül Energie abgeben und in den Schwingungs-Grundzustand des elektronisch angeregten Zustand relaxieren. Die Energie geht in diesen Fällen entweder an die Umgebung oder an andere Schwingungsmoden des Moleküls. In jedem Fall sind diese strahlungslosen Übergänge hin zu $\nu = 0$ etwa um den Faktor 1000 schneller als die Emission eines Photons\sidenote{1 Prozess pro 1 ps vergleichen mit 1 Prozess pro 1 ns}. Fluoreszenz-Emission geschieht daher immer aus dem Zustand $\nu = 0$. Dies ist die Regel von Kasha.
 
 \section{Spiegelregel}
 
@@ -233,11 +234,11 @@ Allgemeiner  wird nicht nur der Unterschied zwischen den 0--0-Übergängen, sond
 
 Große Moleküle mit vielen Kernen und Elektronen besitzen komplexe Spektren in den optischen Übergängen, insbesondere bei hochauflösender Spektroskopie in der Gasphase\sidenote{In diesem Fall kann man die Doppler-Verbreitungen nicht vernachlässigen bzw. muss ihren Einfluss eliminieren.}. Man kann die beobachteten Spektren aber grob nach der Art, dem Ursprung der angeregten Elektronen klassifizieren.
 
-\paragraph{Bindende Elektronen} Wenn Elektronen angeregt werde, die besonders relevant für eine Bindung sind, dann führt dies oft zur Dissoziation, also dem Aufbrechen des Moleküls. Das Bindungspotential im elektronisch angeregten Zustand ist dann entweder selbst nicht mehr bindend, oder hat beispielsweise über die Schwingungszustände großen Überlapp mit einem anderen nicht-bindenden Potential. Dissoziation geschieht also nicht durch den direkten Übergang gebunden--frei, sondern über einen Zwischenschritt.
+\paragraph{Bindende Elektronen} Wenn Elektronen angeregt werden, die besonders relevant für eine Bindung sind, dann führt dies oft zur Dissoziation, also dem Aufbrechen des Moleküls. Das Bindungspotential im elektronisch angeregten Zustand ist dann entweder selbst nicht mehr bindend, oder hat beispielsweise über die Schwingungszustände großen Überlapp mit einem anderen nicht-bindenden Potential. 
 
-\paragraph{Chromophore Gruppen} Ein Chromophor ist ein Farb-Träger. Manche Elektronen-Orbitale zeigen charakteristische Eigenschaften unabhängig davon, wie diese in ein großes Molekül eingebaut sind. Wenn diese Orbitale dann zu Fluoreszenz-Emission führen, dann nennt man sie chromophore Gruppen. Ein Beispiel sind einzelne Atome von Übergangsmetallen (\ch{Fe}, \ch{Ti}, \ch{Co}). Diese zeigen nahezu atomare Spektren, auch wenn sie in größere Moleküle eingebaut sind. Ein anderes Beispiel ist die \ch{C=O} Doppelbindung oder die \ch{C=C} Doppelbindung. Diese haben ein charakteristisches Absorptionsspektrum bei einer Wellenlänge von 290 nm bzw. 180 nm, unabhängig vom Rest des Moleküls.
+\paragraph{Chromophore Gruppen} Ein Chromophor ist ein Farb-Träger. Manche Elektronen-Orbitale zeigen charakteristische Eigenschaften unabhängig davon, wie diese in ein großes Molekül eingebaut sind. Wenn diese Orbitale dann zu Fluoreszenz-Emission führen, dann nennt man sie chromophore Gruppen. Ein Beispiel sind einzelne Atome von Übergangsmetallen (\ch{Fe}, \ch{Ti}, \ch{Co}). Diese zeigen nahezu atomare Spektren, auch wenn sie in größere Moleküle eingebaut sind. Ein anderes Beispiel ist die \ch{C=O} Doppelbindung oder die \ch{C=C} Doppelbindung. Diese haben ein charakteristisches Absorptionsspektrum bei einer Wellenlänge von 290 nm bzw. 180 nm, quasi unabhängig vom Rest des Moleküls.
 
-\paragraph{Delokalisierte Elektronen} Manchmal ist ein Elektronen-Orbital nicht eine Linearkombination von nur zwei Atom-Orbitalen, sondern es sind mehr Atome an dem Orbital beteiligt. Ein Elektron in einem solchen Orbital ist also nicht mehr an einem Ort, sondern über einen größeren Bereich delokalisiert. Wir hatten das in Kapitel  \ref{chap:MO-teil2} im Zusammenhang mit der Hückel-Methode besprochen. In Benzol beispielsweise wird die $\sigma$-Bindung aus den sp$^2$-Hybrid-Orbitalen aufgebaut. Die verbleibenden 6 Elektronen in den atomaren p$_z$-Orbitalen bilden ein delokalisiertes $\pi$-Elektronen-System, oft durch einen Kreis in der Mitte des 6-Rings dargestellt. Ein anderes Beispiel sind konjugierte Polymere, also alternierende Einfach- und Doppel-Bindungen in einer Kette von Kohlenstoffatomen. In solchen Fällen ist jedes beteiligte Elektron überall. Elektronen in einem solchen räumlich großen Orbital kann man ähnlich zu einem Teilchen im Kasten beschreiben. Das Orbital bildet das Kasten-Potential. Die Kettenlänge bestimmt die Kastenbreite und, da $E \propto 1 /L$, die Lage der Energieniveaus. Lange Moleküle absorbieren und emittieren röter.
+\paragraph{Delokalisierte Elektronen} Manchmal ist ein Elektronen-Orbital nicht eine Linearkombination von nur zwei Atom-Orbitalen, sondern es sind mehr Atome an dem Orbital beteiligt. Ein Elektron in einem solchen Orbital ist also nicht mehr an einem Ort, sondern über einen größeren Bereich delokalisiert. Wir hatten das im Zusammenhang mit der Hückel-Methode besprochen. In Benzol beispielsweise wird die $\sigma$-Bindung aus den sp$^2$-Hybrid-Orbitalen aufgebaut. Die verbleibenden 6 Elektronen in den atomaren p$_z$-Orbitalen bilden ein delokalisiertes $\pi$-Elektronen-System, oft durch einen Kreis in der Mitte des 6-Rings dargestellt. Ein anderes Beispiel sind konjugierte Polymere, also alternierende Einfach- und Doppel-Bindungen in einer Kette von Kohlenstoffatomen. In solchen Fällen ist jedes beteiligte Elektron überall. Elektronen in einem solchen räumlich großen Orbital kann man ähnlich zu einem Teilchen im Kasten beschreiben. Das Orbital bildet das Kasten-Potential. Die Kettenlänge bestimmt die Kastenbreite und, da $E \propto 1 /L^2$, die Lage der Energieniveaus. Lange Moleküle absorbieren und emittieren röter.
 
 \newpage
 \section{Zusammenfassung}

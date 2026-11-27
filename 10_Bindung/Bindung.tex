@@ -1,4 +1,4 @@
-\renewcommand{\lastmod}{16. Dezember 2025} 
+\renewcommand{\lastmod}{27. November 2026} 
 \renewcommand{\chapterauthors}{Markus Lippitz}
 
 \addtocontents{toc}{\protect\addvspace{\baselineskip}}
@@ -10,16 +10,15 @@
 
 
 
-% \begin{itemize}
-% \item Sie können die Valenzbindungstheorie benutzen, um die Form von Molekülen vorherzusagen und zu erklären. Ein Beispiel ist das hier abgebildete Pentacen-Molekül.
+\begin{itemize}
+\item Sie können die Valenzbindungstheorie benutzen, um die Form von Molekülen vorherzusagen und zu erklären. 
 
-% \item Sie können die Grundzüge verschiedener Methoden erklären, mit denen Eigenschaften von Molekülen bestimmt werden können.
+\item Sie können die Begriffe Orbital, $\sigma$- oder $\pi$-Bindung und Hybridisierung erklären und korrekt verwenden.
 
-% \item Sie können die Begriffe Orbital, $\sigma$- oder $\pi$-Bindung und Hybridisierung erklären und korrekt verwenden.
+\item Sie können die Molekülorbitaltheorie benutzen, um die kovalente Bindung in \ch{H2+} zu erklären und insbesondere die verschiedenen Beiträge diskutieren.
 
-% \end{itemize}
-
-
+\item  Sie können die Hückel-Methode benutzen, um Molekülorbitale in großen $\pi$-Systemen zu berechnen und deren Eigenschaften zu bestimmen.
+\end{itemize}
 
 \section{Überblick}
 
@@ -33,21 +32,22 @@ Wir diskutieren die Quantenmechanik der Bindung am Beispiel des \ch{H2^+}-Molek�
   \caption{Zwei Potentialtöpfe und die Wellenfunktionen mit den niedrigsten vier Energien. Links: kleiner Abstand, ein Molekül bildet sich. rechts: großer Abstand, die Atome bleiben ungekoppelt.}
 \end{figure}
 
-Beginnen wir mit einem einfachen Modell, das aber schon sehr viele Eigenschaften eines Moleküls erklären kann. Wir modellieren ein einzelnes Atom durch einen Potentialtopf von endlicher Tiefe. Wir nehmen also nicht an, dass die Wände unendlich hoch sind. Dadurch kann das Elektron ein wenig in den klassisch verbotenen Bereich eindringen. Bringt man nun ein zweites Atom in Form eines zweiten Potentialtopfs in die Nähe, so findet man Wellenfunktionen, die sich über beide Töpfe erstrecken. Dies ist zunächst eine rein mathematische Lösung. Betrachten wir zunächst den Fall sehr großer Abstände. Immer zwei Wellenfunktionen haben (fast) die gleiche Energie. Diese beiden Wellenfunktionen können linear so kombiniert werden, dass die Auftrittswahrscheinlichkeit in einem der beiden Töpfe gleich Null ist. In diesem Fall sind die Töpfe voneinander unabhängig.
+Beginnen wir mit einem einfachen Modell, das aber schon sehr viele Eigenschaften eines Moleküls erklären kann. Wir modellieren ein einzelnes Atom durch einen Potentialtopf von endlicher Tiefe. Wir nehmen also nicht an, dass die Wände unendlich hoch sind. Dadurch kann das Elektron ein wenig in den klassisch verbotenen Bereich eindringen. Bringt man nun ein zweites Atom in Form eines zweiten Potentialtopfs in die Nähe, so findet man Wellenfunktionen, die sich über beide Töpfe erstrecken. Dies ist zunächst eine rein mathematische Lösung. Betrachten wir zunächst den Fall sehr großer Abstände. Immer zwei Wellenfunktionen haben (fast) die gleiche Energie. Diese beiden Wellenfunktionen können linear so kombiniert werden, dass die Aufenthaltswahrscheinlichkeit in einem der beiden Töpfe gleich Null ist. In diesem Fall sind die Töpfe voneinander unabhängig.
 
 Wenn der Abstand zwischen den Töpfen kleiner wird, passiert zweierlei: Die Entartung der Energien wird aufgehoben. In jedem Paar von Wellenfunktionen gibt es eine, die eine niedrigere Energie als die ungekoppelte atomare Eigenenergie hat. Dies ist die räumlich symmetrische Wellenfunktion, die einen Bauch in der Mitte zwischen den beiden Töpfen hat und die in jedem Topf das gleiche Vorzeichen hat. Die zweite Wellenfunktion des Paares liegt energetisch höher als die atomare Eigenenergie.  Diese anti-symmetrische  Wellenfunktion hat verschiedenes Vorzeichen in beiden Töpfen und einen Knoten in der Mitte. Die neuen Wellenfunktionen sind nun von einer Form, die auch nach der Linienkombination in beiden Töpfen immer eine von Null verschiedene Aufenthaltswahrscheinlichkeit hat. Die beiden Atome sind gekoppelt. Das Elektron gehört zu beiden Atomen. Damit dies geschieht, muss der Abstand zwischen den Atomen im Bereich der Abfalllänge der Wellenfunktion im klassisch verbotenen Bereich liegen. Das Elektron muss zum anderen Atom tunneln können.
 
 Diese Kopplung führt manchmal zu einer Verringerung der Energie. Dies hängt davon ab, wie viele Elektronen in den Topf eingebracht werden müssen. Wenn wir annehmen, dass unser Topf ein Wasserstoffatom mit einem Elektron pro Atom darstellt, dann können wir diese zwei Elektronen in die Ortswellenfunktion mit der niedrigsten Energie einbauen, indem wir den Spin unterschiedlich einstellen, um das Pauli-Prinzip zu erfüllen. Diese Wellenfunktion hat eine geringere Energie als die ungekoppelten Atome. Die Gesamtenergie wird also reduziert, es entsteht eine Bindung, das \ch{H2}-Molekül.
 
-Wenn wir aber beispielsweise von Helium ausgehen, müssen wir insgesamt 4 Elektronen unterbringen. Dazu benötigen wir die beiden untersten Wellenfunktionen. Die eine ist energetisch abgesenkt, die andere angehoben. In Summe gewinnt man durch die Kopplung nichts. Es gibt also kein Heliummolekül  \ch{He2}.
+Wenn wir aber beispielsweise von Helium ausgehen, müssen wir insgesamt 4 Elektronen unterbringen. Dazu benötigen wir die beiden untersten Wellenfunktionen. Die eine ist energetisch abgesenkt, die andere angehoben. In Summe gewinnt man durch die Kopplung nichts, es gibt keine kovalente Bindung. Das reale  Heliummolekül  \ch{He2} ist durch Van-der-Waals-Kräfte gebunden, die wir hier nicht betrachten.
 
 
-\paragraph{Vorschau:} In einem System mit mehr als zwei Töpfen, z.B. $N$, findet man immer Gruppen von $N$ Wellenfunktionen, die gleichmäßig um die alten atomaren Wellenfunktionen herum aufgespalten sind. Im Festkörper mit $N \approx 10^{23}$ bilden sich so \emph{Bänder} in der Energie (und Lücken dazwischen). Dies ist das Modell der \emph{tight binding model}. 
+
+\paragraph{Vorschau:} In einem System mit mehr als zwei Töpfen, z.B. $N$, findet man immer Gruppen von $N$ Wellenfunktionen, die gleichmäßig um die alten atomaren Wellenfunktionen herum aufgespalten sind. Im Festkörper mit $N \approx 10^{23}$ bilden sich so \emph{Bänder} in der Energie (und Lücken dazwischen). Dies ist das \emph{tight binding} Modell. 
 
 
 \section{Orbital oder Wellenfunktion?}
 
-Wir besprechen hier Systeme, die  aus vielen Elektronen bestehen. Die Quantenmechanik und Atomphysik konzentrierte sich jedoch auf das Wasserstoff-Atom mit nur einem Elektron. Wir müssen daher vorsichtig mit der Nomenklatur sein. Die (Gesamt-)Wellenfunktion eines Systems aus $n$ Elektronen ist im allgemeinen Fall $\Psi(\mathbf{r}_1, \mathbf{r}_2, \dots)$, wobei die $\mathbf{r}_i$ die Position des Elektrons $i$ bezeichnen. In dieser Allgemeinheit hängt alles miteinander zusammen und ist viel zu komplex. Wir machen daher immer die Annahme, dass sich die Gesamt-Wellenfunktion als Produkt von Orbitalen $\phi_i$ schreiben lässt
+Wir besprechen hier Systeme, die  aus vielen Elektronen bestehen. Die Quantenmechanik und Atomphysik konzentrierte sich jedoch auf das Wasserstoff-Atom mit nur einem Elektron. Wir müssen daher vorsichtig mit der Nomenklatur sein. Die (Gesamt-)Wellenfunktion eines Systems aus $n$ Elektronen ist im allgemeinen Fall $\Psi(\mathbf{r}_1, \mathbf{r}_2, \dots)$, wobei die $\mathbf{r}_i$ die Position des Elektrons $i$ bezeichnen. In dieser Allgemeinheit hängt alles miteinander zusammen und ist viel zu komplex. Wir machen daher immer die Annahme, dass sich die Gesamt-Wellenfunktion als Produkt von Orbitalen $\phi_i$ schreiben lässt\sidenote{Hier fehlt noch, dass die Gesamtwellenfunktion anti-symmetrisch sein muss. Besser schreibt man das als Slater-Determinante, aber das führt mir hier zu weit.}:
 \begin{equation}
 \Psi(\mathbf{r}_1, \mathbf{r}_2, \dots) = \phi_1(\mathbf{r}_1) \, \phi_2(\mathbf{r}_2)  \dots \quad .
 \end{equation}
@@ -71,7 +71,7 @@ Paaren von zwei Elektronen. Zwei Kerne teilen sich also zwei Elektronen, die nic
 
 
 
-Waren die Elektronen ursprünglich im 1s Zustand, so ergibt sich ein Orbital, das in erster Näherung die Summe der beiden 1s Zustände ist. Schaut man entlang der Bindungsachse des Moleküls, so ist die Projektion identisch mit der Projektion eines  s-Orbitals (genauer: das Elektron in diese Orbital hat den Bahndrehimpuls $l=0$). Diese Art der Bindung wird daher als \emph{$\sigma$-Bindung} bezeichnet. Je nach Vorzeichen der Linearkombination kann das Molekülorbital gerade  (g) oder ungerade (u) sein. Das anti-symmetrische ungerade  Orbital ist (wie im Topf-Modell) energetisch höher als das ungekoppelte Orbital. Diese Orbitale werden \emph{anti-bindend} genannt und mit einem Sternchen gekennzeichnet.
+Waren die Elektronen ursprünglich im 1s Zustand, so ergibt sich ein Orbital, das in erster Näherung die Summe der beiden 1s Zustände ist. Schaut man entlang der Bindungsachse des Moleküls, so ist die Projektion identisch mit der Projektion eines  s-Orbitals (genauer: die Komponente des Elektron-Bahndrehimpulses entlang der Bindungsachse ist $\Lambda=0$). Diese Art der Bindung wird daher als \emph{$\sigma$-Bindung} bezeichnet. Je nach Vorzeichen der Linearkombination kann das Molekülorbital gerade  (g) oder ungerade (u) sein. Das anti-symmetrische ungerade  Orbital ist (wie im Topf-Modell) energetisch höher als das ungekoppelte Orbital. Diese Orbitale werden \emph{anti-bindend} genannt und mit einem Sternchen gekennzeichnet.
 
 %
 \begin{marginfigure}
@@ -80,23 +80,18 @@ Waren die Elektronen ursprünglich im 1s Zustand, so ergibt sich ein Orbital, da
 \end{marginfigure}
 
 
-Atomare p-Zustände können auf zwei Arten zu Molekülorbitalen kombiniert werden: Nennen wir die Bindungsachse des Moleküls $z$, dann bilden p$_x$ oder p$_y$ Orbitale eine $\pi$-Bindung: In der Projektion sieht das Molekülorbital wie ein p-Zustand aus (genauer: das Elektron hat $l=1$). Zwei p$_z$-Orbitale dagegen sehen in der Projektion wie eine s-Wellenfunktion aus. Es handelt sich also ebenfalls um eine $\sigma$-Bindung. Man unterscheidet wieder gerade und ungerade sowie bindend und antibindend.
-
-
+Atomare p-Zustände können auf zwei Arten zu Molekülorbitalen kombiniert werden: Nennen wir die Bindungsachse des Moleküls $z$, dann bilden p$_x$ oder p$_y$ Orbitale eine $\pi$-Bindung: In der Projektion sieht das Molekülorbital wie ein p-Zustand aus (genauer: die Komponente des Elektron-Bahndrehimpulses entlang der Bindungsachse ist $\Lambda=\pm 1$). Zwei p$_z$-Orbitale dagegen sehen in der Projektion wie eine s-Wellenfunktion aus. Es handelt sich also ebenfalls um eine $\sigma$-Bindung. Man unterscheidet wieder gerade und ungerade sowie bindend und antibindend.
 
 Als Beispiel betrachten wir das Molekül \ch{N2}. Die Elektronenkonfiguration von Stickstoff ist [He]2s$^2$2p$_x^1$2p$_y^1$2p$_z^1$. Wir nehmen die z-Achse als Verbindungsachse zwischen den Kernen.
 Durch die Paarung der beiden p$_z$-Elektronen entsteht eine $\sigma$-Bindung. Aus den p$_x$- und p$_y$-Elektronenpaaren entstehen zwei weitere $\pi$-Bindungen.
  
  
 
+\begin{questions} 
+\item Decken sie die MO-Spalte in Abbildung  \ref{fig:10_AO_zu_MO} ab und vergewissern Sie sich, dass Sie die Art der Bindung und die Bezeichnung der Orbitale angeben können.
 
-
-
-% \begin{questions} 
-% \item Decken sie die MO-Spalte in Abbildung  \ref{fig:10_AO_zu_MO} ab und vergewissern Sie sich, dass Sie die Art der Bindung und die Bezeichnung der Orbitale angeben können.
-
-% \item Schauen Sie ggf. noch einmal in der Atomphysik nach, was eigentlich [He]2s$^2$2p$_x^1$2p$_y^1$2p$_z^1$ bedeutet und wo man diese Information findet.
-% \end{questions}
+\item Schauen Sie ggf. noch einmal in der Atomphysik nach, was eigentlich [He]2s$^2$2p$_x^1$2p$_y^1$2p$_z^1$ bedeutet und wo man diese Information findet.
+\end{questions}
 
 %\textit{Lesen Sie Kapitel 9.7.1 Das \ch{H2O}-Molekül in \cite{Demtröder_ep3}. Wie kann man den Bindungswinkel von \ch{H2O} verstehen? In erster Näherung ergibt sich 90 Grad, in zweiter Näherung ein Wert, der näher am experimentell gefundenen liegt. \newline Schrieben und skizzieren Sie hier Ihre Erkenntnisse. }
 
@@ -124,10 +119,10 @@ ist der Energiegewinn durch die Bindung sehr oft größer als dieser Unterschied
 
 Die neuen Hybrid-Orbitale $h_{1 .. 4}$ sind so gewählt, dass $\braket{h_i | h_j} = \delta_{ij}$, also
 \begin{align}
- h_1 = & s + p_x + p_y + p_z \\
- h_2 = & s + p_x - p_y - p_z \\
- h_3 = & s - p_x + p_y - p_z \\
- h_4 = & s - p_x - p_y + p_z  \quad .
+2 h_1 = & s + p_x + p_y + p_z \\
+ 2 h_2 = & s + p_x - p_y - p_z \\
+ 2 h_3 = & s - p_x + p_y - p_z \\
+ 2 h_4 = & s - p_x - p_y + p_z  \quad .
 \end{align}
 Diese Orbitale entstehen also durch Interferenz der ursprünglichen Orbitale und haben eine Ladungsverteilung, deren Keulen einen Tetraeder aufspannen. Der Bindungswinkel ist $\arccos (-\frac{1}{3}) = 109.5^\circ$. Methan (\ch{CH4}) ist daher tetraederförmig.
 
@@ -147,10 +142,10 @@ Analog gibt es auch die sp$^2$ und die sp-Hybridisierung.  Die sp$^2$-Hybridisie
 %
 
 
-% \begin{questions} 
-% \item Wie entscheidet sich, ob die 'normalen' oder die 'hybriden' Orbitale zum Einsatz kommen?
-% \item Was ist bei der  Hybridisierung  so besonders an Kohlenstoff?
-% \end{questions}
+\begin{questions} 
+\item Wie entscheidet sich, ob die 'normalen' oder die 'hybriden' Orbitale zum Einsatz kommen?
+\item Was ist bei der  Hybridisierung  so besonders an Kohlenstoff?
+\end{questions}
 
 
 \section{Die kovalente Bindung im Wasserstoff-Molekül-Ion H$_2^+$}
@@ -168,14 +163,14 @@ Atomkerne sind viel schwerer als Elektronen. In der Born-Oppenheimer Näherung b
   \Psi_{\text{Elektronen}}(\mathbf{r}_1, \mathbf{r}_2, \dots )
 \Psi_{\text{Kerne}}( \mathbf{R}_1, \mathbf{R}_2, \dots)
 \end{equation}
-wobei $\mathbf{r}_i$ Elektronenkoordinaten sind und $\mathbf{R}_i$ Kernkoordinaten.
+wobei $\mathbf{r}_i$ Elektronenkoordinaten sind und $\mathbf{R}_i$ Kernkoordinaten. $\Psi_{\text{Elektronen}}$ hängt parametrisch noch von den Kernkoordinaten $\mathbf{R}_i$ ab. 
 
 
 Wir lösen also die Schrödingergleichung für freie Elektronen-Koordinaten, aber die Kern-Koordinaten werden als fix angenommen. Das \emph{Bindungspotential} stellt die Gesamtenergie des Systems dar, wenn für jeden Punkt der Kurve ein anderer aber jeweils fester Kern--Kern--Abstand angenommen wird. Eine Bindung kommt dann zustande, wenn das Bindungspotential ein Minimum hat. Der Kern--Kern--Abstand ist dann der Bindungsabstand.
 
-% \begin{questions} 
-% \item Was ist im Bindungspotential gebunden?
-% \end{questions}
+\begin{questions} 
+\item Was ist im Bindungspotential gebunden?
+\end{questions}
 
 \subsection{Schrödinger-Gleichung und Variationsprinzip}
 
@@ -184,7 +179,7 @@ Wir benutzen also die Born-Oppenheimer-Näherung. Die Kerne bewegen sich nicht u
 \hat{H} =  - \frac{\hbar^2}{2 m} \nabla^2 - \frac{e^2}{4 \pi \epsilon_0} \frac{1}{r_{1}} - \frac{e^2}{4 \pi \epsilon_0} \frac{1}{r_{2}}
 = \hat{H}_1  - \frac{e^2}{4 \pi \epsilon_0} \frac{1}{r_{2}} \quad ,
 \end{equation} 
-wobei $\hat{H}_1 $ der Hamilton-Operator des Wasserstoff-\emph{Atoms} ist. Die Coulomb-Energie der beiden Kerne untereinander hängt nur vom Kern--Kern--Anstand ab und ist somit eine Konstante, die später zur Gesamtenergie addiert werden wird.
+wobei $\hat{H}_1 $ der Hamilton-Operator des Wasserstoff-\emph{Atoms} ist. Die Coulomb-Energie der beiden Kerne untereinander hängt nur vom Kern--Kern--Abstand ab und ist somit eine Konstante, die später zur Gesamtenergie addiert werden wird.
 
 
 Die Schrödinger-Gleichung
@@ -221,7 +216,7 @@ mit normierten  $\ket{\phi_i}$ und reell-wertigen Koeffizienten $c_i$. Damit erh
 										c_2^2 \underbrace{\braket{\phi_2 |  H | \phi_2 }}_{= H_{22}} +
 								2 c_1 c_2 \underbrace{\braket{\phi_1 |  H | \phi_2 }}_{= H_{12}}  \quad .
 \end{eqnarray}
-Dabei bezeichnet $S$ das Überlapp-Integral der beiden Wellenfunktionen, und $H_{ij}$ die Matrix-Elemente des Hamilton-Operators. Die Diagonalelemente $H_{11}$ und $H_{22}$ geben die Coulomb-Energie an, die Außerdiagnoalelemente $H_{12} = H_{21}$ die Austausch-Energie\sidenote{gleich mehr zu den Namen}. Man berechnet die Energie (Gl. \ref{eq:10_variation}), leitet nach den $c_i$ ab und findet die minimale Energie bei (Details in jedem Buch zur Quantenmechanik)
+Dabei bezeichnet $S$ das Überlapp-Integral der beiden Wellenfunktionen, und $H_{ij}$ die Matrix-Elemente des Hamilton-Operators. Die Diagonalelemente $H_{11}$ und $H_{22}$ geben die Coulomb-Energie an, die Außerdiagonalelemente $H_{12} = H_{21}$ die Austausch-Energie\sidenote{gleich mehr zu den Namen}. Man berechnet die Energie (Gl. \ref{eq:10_variation}), leitet nach den $c_i$ ab und findet die minimale Energie bei (Details in jedem Buch zur Quantenmechanik)
 \begin{equation}
 E_\pm = \frac{H_{11} \pm H_{12}}{1 \pm S} \quad ,\label{eq:10_e_variation}
 \end{equation}
@@ -319,9 +314,9 @@ $C' = C  + \frac{e^2}{4 \pi \epsilon_0} \frac{1 }{R}$ bzw. $A' = A   + \frac{e^2
 
 
 
-Den entschiedenen Beitrag liefert das Austausch-Integral $A$. Für große $R$ ist das Austausch-Integral und auch $A'$ wieder Null. Für kleine Abstände $R$ ist das Austausch-Integral sehr ähnlich dem Coulomb-Integral und endlich negativ. Dazwischen ist es in einem gewissen Bereich von $R$ negativ genug, dass bei positivem Vorzeichen in Gl. \ref{eq:10_E_bindung_h2p} die Bindungsenergie negativ wird, eine Bindung also zustande kommt.
+Den entscheidenden Beitrag liefert das Austausch-Integral $A$. Für große $R$ ist das Austausch-Integral und auch $A'$ wieder Null. Für kleine Abstände $R$ ist das Austausch-Integral sehr ähnlich dem Coulomb-Integral und endlich negativ. Dazwischen ist es in einem gewissen Bereich von $R$ negativ genug, dass bei positivem Vorzeichen in Gl. \ref{eq:10_E_bindung_h2p} die Bindungsenergie negativ wird, eine Bindung also zustande kommt.
 
-Damit ist also $\Psi_+$ das bindende Orbital. Da es aus Wasserstoff-1s-Orbitalen zusammengesetzt ist, ist es ein $\sigma$-Orbital. $\Psi_-$ ist ein anti-bindendes $\sigma^\star$-Orbital. Die Skizze zeigt die Gesamt-Energie als Funktion des Kern--Kern--Abstands $R$. Dies wird als \emph{Bindungspotential} bezeichnet. Für das bindende Orbital sind sehr kleine $R$ durch das Pauli-Verbot ausgeschlossen.
+Damit ist also $\Psi_+$ das bindende Orbital. Da es aus Wasserstoff-1s-Orbitalen zusammengesetzt ist, ist es ein $\sigma$-Orbital. $\Psi_-$ ist ein anti-bindendes $\sigma^\star$-Orbital. Die Skizze zeigt die Gesamt-Energie als Funktion des Kern--Kern--Abstands $R$. Dies wird als \emph{Bindungspotential} bezeichnet. Für das bindende Orbital sind sehr kleine $R$ durch die Kern-Kern-Abstoßung ausgeschlossen.
 Der Bindungsabstand $R_0$ ist der Abstand minimaler Energie. Das Potential kann in seiner Umgebung durch eine harmonisches Parabel-Potential genähert werden. Die Energie $E(R_0)$ bestimmt die Stärke de Bindung, also wieviel Energie aufgebracht werden muss, um die beiden Atome zu trennen. Die nächsten beiden Kapitel zur Spektroskopie von Molekülen beschäftigt sich eigentlich nur mit Methoden, wie die verschiedenen Parameter dieses Bindungspotentials experimentell bestimmt werden können.
 
 
@@ -335,11 +330,11 @@ Der Bindungsabstand $R_0$ ist der Abstand minimaler Energie. Das Potential kann 
 
 
 
-% \begin{questions} 
-% \item Die drei Integrale $S$, $C$ und $A$ sind von zentraler Bedeutung. Sie sollten sie sowohl als Gleichung als auch als Skizze darstellen können.
+\begin{questions} 
+\item Die drei Integrale $S$, $C$ und $A$ sind von zentraler Bedeutung. Sie sollten sie sowohl als Gleichung als auch als Skizze darstellen können.
 
-% \item Warum sagt man 'Die Austausch-Wechselwirkung ist ein rein quantenmechanischer Effekt' ?
-% \end{questions}
+\item Warum sagt man 'Die Austausch-Wechselwirkung ist ein rein quantenmechanischer Effekt' ?
+\end{questions}
 
 
 
@@ -387,13 +382,14 @@ Kann man anschaulich verstehen, warum das Wasserstoff-Molekül-Ion \ch{H2+} exis
 
 \section{Mehr als zwei Atome: Hückel-Näherung}
 
-Ähnlich wie  \ch{H2^+} kann man auch größere Moleküle behandeln, das verlangt dann aber  numerischen Lösungen. Für konjugierte Moleküle liefert die Hückel-Näherung aber gute Ergebnisse. In konjugierten Molekülen wird das mechanische Gerüst durch $\sigma$-Bindungen zwischen den Kohlenstoff-Atomen gebildet. Eine Kette von Kohlenstoff-Atomen ist darüber hinaus durch alternierende $\sigma$ und $\pi$-Bindungen verbunden. Die an diesen Bindungen beteiligten Elektronen sind dann über die ganze Kette delokalisiert. Die Hückel-Näherung erlaubt es, diese ausgedehnten  $\pi$-Orbitale  zu berechnen.
+Ähnlich wie  \ch{H2^+} kann man auch größere Moleküle behandeln, das verlangt dann aber  numerischen Lösungen. Für konjugierte Moleküle liefert die Hückel-Näherung aber gute Ergebnisse. In konjugierten Molekülen wird das mechanische Gerüst durch $\sigma$-Bindungen zwischen den Kohlenstoff-Atomen gebildet. Die nicht hybridisierten p-Orbitale benachbarter Atome überlappen und die beteiligen Elektronen sind über die ganze Kette delokalisiert. Die Hückel-Näherung erlaubt es, diese ausgedehnten  $\pi$-Orbitale  zu berechnen.
+
 
 Wir betrachten also nur eine Teilmenge aller Atom-Orbitale, nur die $\pi$-Orbitale, die auch an der $\pi$-Bindung teilnehmen. Wir nehmen an, dass
 \begin{itemize} \setlength{\itemsep}{0pt}
 \item die Atom-Orbitale nur mit sich selbst überlappen, also $S_{ij} = \delta_{ij}$
 \item alle Atome identisch sind, also $H_{ii} = \alpha$
-\item Austausch nur zwischen benachbarten Orbitalen stattfinden, also  $H_{ij} = \beta < 0 $ falls Atome $i$ und $j$ benachbart, sonst $0$ 
+\item Kopplung nur zwischen benachbarten Orbitalen stattfindet, also  $H_{ij} = \beta < 0 $ falls Atome $i$ und $j$ benachbart, sonst $0$ 
 \end{itemize}
 
 Analog zu Gleichung \ref{eq:10_e_variation} oben berechnen wir die Eigen-Energie nach dem Variationsprinzip
@@ -410,10 +406,6 @@ Da wir $S_{ij} = \delta_{ij}$ angenommen haben, vereinfacht sich dies zu
 \end{equation}
 Wir müssen also die Eigenwerte und Eigenvektoren von $H_{i,j}$ bestimmen. Die Eigenwerte geben die Energie des Zustands an, die Eigenvektoren die dazugehörige  Linearkombination der atomare Orbitale.
 
-\begin{marginfigure}[20mm]
-\inputtikz{\currfiledir benzol}
-\caption{Molekülorbitale von Benzol in der Hückel-Näherung. Die Farben kodieren das Vorzeichen der Wellenfunktion. Die Anordnung entspricht der Eigen-Energie.\label{fig:10_benzol}}
-\end{marginfigure}
 
 Als Beispiel betrachten wir Benzol (\ch{C6H6}). Die 6 Kohlenstoff-Atome sind sp$^2$ hybridisiert. $\sigma$-Bindungen verbinden die Kohlenstoff-Atome untereinander und mit den Wasserstoff-Atomen. Je ein nicht hybridisiertes p-Orbital steht senkrecht auf dem Ring. Diese Orbitale werden in der Hückel-Näherung betrachtet. Die Hamilton-Matrix $H_{ij}$ hat dann die Form (Nullen weggelassen)
 \begin{equation}
@@ -434,18 +426,22 @@ x^6 - 6 x^4 + 9x^2 - 4 = 0 \quad \text{oder} \quad x = \pm 1, \pm 1, \pm 2 \quad
 \end{equation}
 %Wie man das numerisch macht sehen Sie im   Pluto-Skript\pluto{hueckel}.
 
+\begin{marginfigure}%[20mm]
+\inputtikz{\currfiledir benzol}
+\caption{Molekülorbitale von Benzol in der Hückel-Näherung. Die Farben kodieren das Vorzeichen der Wellenfunktion. Die Anordnung entspricht der Eigen-Energie.\label{fig:10_benzol}}
+\end{marginfigure}
 
 
-Da wir insgesamt 6 Elektronen in diese Orbitale einfüllen müssen, und jedes Orbital mit 2 Elektron (spin up und down) besetzen können, sind das Orbitale mit $E=\alpha + 2 \beta$ und die beiden Orbitale mit $E = \alpha + \beta$ besetzt\sidenote{$\beta < 0$}. Auch diese Orbitale tragen also zur Bindung bei, da sie die Gesamtenergie insgesamt um $8\beta$ reduzieren. Wenn man die Eigenfunktionen betrachtet\footcite{Atkins}, sieht man, dass  das Orbital mit $E=\alpha \pm 2 \beta$  über den ganzen Ring delokalisiert ist, die beiden mit $E = \alpha \pm \beta$  über zwei  Atome.
+Da wir insgesamt 6 Elektronen in diese Orbitale einfüllen müssen, und jedes Orbital mit 2 Elektron (spin up und down) besetzen können, sind das Orbitale mit $E=\alpha + 2 \beta$ und die beiden Orbitale mit $E = \alpha + \beta$ besetzt\sidenote{$\beta < 0$}. Auch diese Orbitale tragen also zur Bindung bei, da sie die Gesamtenergie insgesamt um $8\beta$ reduzieren. Abbildung \ref{fig:10_benzol} zeigt die Form der Orbitale.
 
 
 Die Hückel-Näherung in der Molekülphysik entspricht der \emph{tight binding} Methode zur Berechnung der Bandstruktur von Elektronen  in der Festkörperphysik. In der Festkörperphysik macht man den Übergang von hier $N=6$ Atomen hin zu $N= 6 \cdot 10^{23}$ Atomen, wodurch dann  $6 \cdot 10^{23}$ eng benachbarte Zustände für Elektronen entstehen, die alle durch Wellenfunktionen ähnlich zu Abbildung \ref{fig:10_benzol} beschrieben sind.
 
 %https://en.wikipedia.org/wiki/H%C3%BCckel_method#Delocalization_energy,_%CF%80-bond_orders,_and_%CF%80-electron_populations
 
-% \begin{questions} 
-% \item Vergleichen Sie die Elektronen-Eigenfunktionen von Benzol in der Hückel-Näherung mit denen eines (ggf. ringförmigen) Kastens.
-% \end{questions}
+\begin{questions} 
+\item Vergleichen Sie die Elektronen-Eigenfunktionen von Benzol in der Hückel-Näherung mit denen eines (ggf. ringförmigen) Kastens.
+\end{questions}
 
 
 
