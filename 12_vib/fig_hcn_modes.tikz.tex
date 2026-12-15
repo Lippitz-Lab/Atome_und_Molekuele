@@ -13,7 +13,7 @@
 % $(1, \, -0.1, \,0.02)$
 \draw (H) -- (c) -- (N);
 \draw[->] (H.north west) -- (H.north east);
-\draw[->] (c.north east) -- (c.north west);
+\draw[<-] (c.north west) -- (c.north east);
 \draw[->] (N.north west) -- (N.north east);
 \end{scope}
 
@@ -28,7 +28,7 @@
 \draw (H) -- (c) -- (N);
 \draw[->] (H.north west) -- (H.north east);
 \draw[->] (c.north west) -- (c.north east);
-\draw[->] (N.north east) -- (N.north west);
+\draw[<-] (N.north west) -- (N.north east);
 \end{scope}
 
 \path[use as bounding box]
