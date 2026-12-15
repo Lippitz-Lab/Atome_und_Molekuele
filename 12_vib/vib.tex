@@ -1,5 +1,5 @@
 \renewcommand{\chapterauthors}{Markus Lippitz}
-\renewcommand{\lastmod}{27. November 2026}
+\renewcommand{\lastmod}{15. Dezember 2026}
 
 
 \chapter{Schwingungsspektroskopie im Infraroten}
@@ -99,12 +99,12 @@ Die Kugelflächenfunktionen $ Y_{l m} (\theta, \phi)$ geben die Winkelverteilung
  \frac{d^2}{d R^2} U(R) + \frac{2 \mu }{\hbar^2} \left( E - E_n^{(0)}(R) - \frac{\hbar^2 J (J+1)}{2 \mu R^2} \right) U(R) = 0 \quad .
  \label{eq:vib_zweiatom_U}
 \end{equation}
-Der letzte Term in der Klammer ist die Rotationsenergie der Kerne bei  Drehimpuls-Quantenzahl $J$ und reduzierter Masse $\mu$. Die Form des Bindungspotentials $E_n^{(0)}(R)$ bestimmt also $U(R)$ und damit die Kernwellenfunktion $\chi$.
+Der letzte Term in der Klammer ist die Rotationsenergie der Kerne bei  Drehimpuls-Quantenzahl $J$ und reduzierter Masse $\mu$. Die Form des Bindungspotentials $E_n^{(0)}(R)$ bestimmt also $U(R)$ und damit die Kernwellenfunktion $\chi$. Im Bindungspotentials $E_n^{(0)}(R)$ unterscheiden sich dann das Zweikörper-Problem 'Elektron an Proton' von dem hier betrachteten Problem 'Zwei Kerne im Potential aller Elektronen'.
 
 
 \section{Harmonische Näherung des Bindungspotentials}
 
-In der Nähe des Minimums, rund um den Gleichgewichtsabstand $R_0$ lässt sich das Bindungspotential sicherlich als harmonisches Potential nähern. Wir machen also die Annahme\sidenote{immer noch im zweiatomigen Molekül}
+In der Nähe des Minimums, rund um den Gleichgewichtsabstand $R_0$ lässt sich das Bindungspotential $E_n^{(0)}(R)$  sicherlich als harmonisches Potential nähern. Wir machen also die Annahme\sidenote{immer noch im zweiatomigen Molekül}
 \begin{equation}
 E_n^{(0)}(R)  = \frac{1}{2} \, k \, (R - R_0 )^2 = \frac{1}{2} \, k \, r^2 
 \end{equation}
@@ -172,7 +172,7 @@ Die harmonische Parabel ist nur eine erste Näherung für das Bindungspotential.
 \begin{equation}
  V(R) = D_e \left( 1 - e^{-a (R - R_0)} \right)^2 \approx D_e \, a^2 (R - R_0)^2 + \cdots \quad .
 \end{equation}
-Dabei ist $D_e$ die Dissoziationsenergie des Moleküls, also die Tiefe des Minimums unter der Energie bei $R \rightarrow \infty$. In der harmonischen Näherung des Morse-Potentials entspricht $k = 2 D_e a^2$ der Federkonstanten bzw. $\omega_0 = a \sqrt{2 D_e / \mu}$ der Eigenfrequenz. Als Energie-Eigenwerte erhält man
+Dabei ist $D_e$ die Dissoziationsenergie des Moleküls, also die Tiefe des Minimums unter der Energie bei $R \rightarrow \infty$. Als Energie-Eigenwerte erhält man in diesem Potential
 \begin{align}
  E_\nu =&  \hbar \omega_0 \left( \nu  + \frac{1}{2} \right)
  - \frac{\hbar^2 \omega_0^2}{4 D_e} \left( \nu  + \frac{1}{2} \right)^2 \\
@@ -180,7 +180,7 @@ Dabei ist $D_e$ die Dissoziationsenergie des Moleküls, also die Tiefe des Minim
  \hbar \omega_0 \left( \nu  + \frac{1}{2} \right)
  - \chi_e \, \hbar \omega_0  \left( \nu  + \frac{1}{2} \right)^2
 \end{align}
-mit der Anharmonizitätskonstanten $\chi_e =\hbar \omega_0 / 4 D_e$.
+mit der Anharmonizitätskonstanten $\chi_e =\hbar \omega_0 / 4 D_e$.  In der harmonischen Näherung des Morse-Potentials entspricht $k = 2 D_e a^2$ der Federkonstanten bzw. $\omega_0 = a \sqrt{2 D_e / \mu}$ der Eigenfrequenz.
 Die Zustände sind also nicht mehr äquidistant. Die Abstände zwischen benachbarten Zuständen nehmen mit steigender Quantenzahl $\nu$ ab. Die Auswahlregeln werden auch aufgeweicht, und Übergänge mit 
 \begin{equation}
 \Delta \nu = \pm 1, \pm 2 , \pm 3, \dots
@@ -220,16 +220,18 @@ aber nicht alle Kombinationen sind möglich oder interessant.
 
 \paragraph{Reine Schwingungsübergänge} Am Anfang dieses Kapitel haben wir den  harmonischen Oszillator betrachtet unter der Annahme $J=0$. Dies schließt $\Delta J = 0$ mit ein. Bei einem von Null verschiedenen $J$ muss sich dieses aber bei einem Schwingungsübergang ändern, zumindest für eine zweiatomiges Molekül. Eine höhere Schwingungsanregung ändert den mittleren Kern--Kern--Abstand und somit das Trägheitsmoment. Die Drehimpulserhaltung verlangt dann, dass sich die Rotationsquantenzahl $J$ ändert. $\Delta J = 0$ ist also verboten für einfache, zu symmetrische Moleküle, andernfalls erlaubt. Wenn diese Übergänge erlaubt sind, dann führen sie zu einer einzigen Linie im Spektrum bei $ \bar{\nu}_0 = (\hbar \omega_0)/(h c) $, analog dem reinen Schwingungsspektrum. Diese wird 'Q-Zweig' genannt. 
 
+\begin{marginfigure}
+\inputtikz{\currfiledir rot_vib}
+\caption{Rotations-Vibrations-Übergänge liefert die P, Q, R-Zweige im Spektrum.}
+\end{marginfigure}
+
 \paragraph{P-Zweig} Falls $\Delta J = -1$ ist, und $\Delta \nu = +1$ (in Absorption eines IR Photons) oder $-1$ (in Emission eines IR Photons), dann führen diese Übergänge zum sogenannten P-Zweig. Die Linienpositionen sind
 \begin{equation}
  \frac{\Delta E}{h c} = \frac{1}{h c} \left( E(\nu +1, J -1) - E(\nu, J) \right) = \frac{\hbar \omega_0}{h c}   - 2 B J \quad .
 \end{equation}
 Wir erhalten also eine äquidistante Schar von Linien, völlig analog dem reinen Rotationsspektrum, insbesondere auch im dort besprochenen Verlauf der Amplituden. Der einzige Unterschied ist das negative Vorzeichen. Die Linienschar ist also gespiegelt gegenüber dem THz-Spektrum und beginnt an der reinen Schwingungslinie $\bar{\nu}_0 $.
 
-\begin{marginfigure}
-\inputtikz{\currfiledir rot_vib}
-\caption{Rotations-Vibrations-Übergänge liefert die P, Q, R-Zweige im Spektrum.}
-\end{marginfigure}
+
 
 \paragraph{R-Zweig} Analog zum P-Zweig, nur mit  $\Delta J = +1$ nur mit den Linienpositionen
 \begin{equation}
@@ -425,7 +427,7 @@ Ein lineares Molekül mit $f=9 - 5 = 4$ Schwingungsfreiheitsgraden
   $\bar{\nu} = 1595$~cm$^{-1}$. Hierbei ändert sich das Dipolmoment, die Schwingung ist also  IR aktiv.
 
 \item[Asymmetrische Schwingung]
-\begin{marginfigure}
+\begin{marginfigure}[20mm]
 \begin{tikzpicture}
 \useasboundingbox  (-0.5,-0.5) rectangle (1.5,0.75);
 %\draw (-0.5,-0.5) rectangle (1.5,0.75);
@@ -446,13 +448,14 @@ Ein lineares Molekül mit $f=9 - 5 = 4$ Schwingungsfreiheitsgraden
 \end{description}
 
 \paragraph{Cyanwasserstoff (Blausäure, HCN)}  
-\begin{marginfigure}
+\begin{marginfigure}[20mm]
 \inputtikz{\currfiledir fig_hcn_modes}
 \end{marginfigure}
-Ein lineares Molekül mit $f=9 - 5 = 4$ Schwingungsfreiheitsgraden, analog zu Kohlendioxid oben. Das Spektrum am Anfang des Kapitels zeigt die Biegeschwingung bei $\bar{\nu} = 712$~cm$^{-1}$.  Abbildung \ref{fig:vib_hcn_all} gibt einen Überblick über einen größeren Spektralbereich. Man sieht zusätzlich den 
-ersten Oberton der Biegeschwingung bei ungefähr der doppelten Frequenz  $\bar{\nu} = 1415$~cm$^{-1}$
-. Die Mode bei  $\bar{\nu} = 3312$~cm$^{-1}$ ist die  asymmetrische Streckschwingung. Die symmetrische Streckschwingung  bei $\bar{\nu} = 2114$~cm$^{-1}$.
- Im Gegensatz zu \ch{CO2} bewegt sich in dieser Mode das Kohlenstoffatom ebenfalls, da die Massen von H und N verschieden sind, und sich ansonsten der  Schwerpunkt bewegen würde. Dies macht diese Mode sehr schwach IR-aktiv.  Nur für den Grundton der Biegeschwingung ist der Q-Zweig in den Auswahlregeln erlaubt.
+Ein lineares Molekül mit $f=9 - 5 = 4$ Schwingungsfreiheitsgraden, analog zu Kohlendioxid oben. Das Spektrum am Anfang des Kapitels zeigt die Biegeschwingung bei $\bar{\nu} = 712$~cm$^{-1}$.  Abbildung \ref{fig:vib_hcn_all} gibt einen Überblick über einen größeren Spektralbereich. Man sieht zusätzlich den  ersten Oberton der Biegeschwingung bei ungefähr der doppelten Frequenz  $\bar{\nu} = 1415$~cm$^{-1}$. Die Mode bei  $\bar{\nu} = 3312$~cm$^{-1}$ ist die  asymmetrische Streckschwingung. Die symmetrische Streckschwingung liegt bei $\bar{\nu} = 2114$~cm$^{-1}$. 
+%
+Die Skizze gibt nur die Richtung der Bewegungen an. Die relativen Amplituden sind $(HCN) = (1, \, 0.6, \, -0.6)$ für die symmetrische Moden und $(1, \, -0.1, \,0.02)$ für die asymmetrische Mode.\footnote{Das Verhältnis der Federkonstanten CN zu CH ist ca. 3 (\cite{Mehnen2022}).}
+%
+Im Gegensatz zu \ch{CO2} bewegt sich in dieser Mode also das Kohlenstoffatom ebenfalls, da die Massen von H und N verschieden sind, und sich ansonsten der  Schwerpunkt bewegen würde. Dies macht diese Mode sehr schwach IR-aktiv.  Nur für den Grundton der Biegeschwingung ist der Q-Zweig in den Auswahlregeln erlaubt.
 
 \begin{figure}
 \inputtikz{\currfiledir fig_hcn-lowres}

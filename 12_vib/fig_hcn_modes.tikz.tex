@@ -5,30 +5,34 @@
 
 
 \begin{scope}
-\draw  (0,0) node (o1) {H};
+\draw  (0,0) node (H) {H};
 \draw  (0.75,0) node (c) {C};
-\draw  (1.5,0) node (o2) {N};
+\draw  (1.5,0) node (N) {N};
 \draw  (2.4,0) node (t1) {asym.};
 
-
-\draw (o1) -- (c) -- (o2);
-\draw[->] (o1.north east) -- (o1.north west);
-\draw[->] (o2.north east) -- (o2.north west);
-\draw[<-] (c.north east) -- (c.north west);
-
+% $(1, \, -0.1, \,0.02)$
+\draw (H) -- (c) -- (N);
+\draw[->] (H.north west) -- (H.north east);
+\draw[->] (c.north east) -- (c.north west);
+\draw[->] (N.north west) -- (N.north east);
 \end{scope}
 
 \begin{scope}[yshift=-5mm]
 
-\draw  (0,0) node (o1) {H};
+\draw  (0,0) node (H) {H};
 \draw  (0.75,0) node (c) {C};
-\draw  (1.5,0) node (o2) {N};
+\draw  (1.5,0) node (N) {N};
 \draw  (2.4,0) node (t1) {sym.};
 
-\draw (o1) -- (c) -- (o2);
-\draw[->] (o1.north east) -- (o1.north west);
-\draw[<-] (o2.north east) -- (o2.north west);
-\draw[<-] (c.north east) -- (c.north west);
+%$(HCN) = (1, \, 0.6, \, -0.6)$
+\draw (H) -- (c) -- (N);
+\draw[->] (H.north west) -- (H.north east);
+\draw[->] (c.north west) -- (c.north east);
+\draw[->] (N.north east) -- (N.north west);
 \end{scope}
+
+\path[use as bounding box]
+  (current bounding box.south west)
+  rectangle ([yshift=1mm]current bounding box.north east);
 
 \end{tikzpicture}
