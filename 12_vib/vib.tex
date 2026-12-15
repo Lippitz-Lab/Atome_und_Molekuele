@@ -200,13 +200,15 @@ Das anharmonische Bindungspotential erklärt auch die Expansion von Festkörpern
 
 \section{Rotation und Schwingung gleichzeitig}
 
-Nun soll auch die Rotation des Moleküls erlaubt sein. Zunächst gehen wir davon aus, dass diese beiden Bewegungen sich nicht gegenseitig beeinflussen, also nicht gekoppelt sind. Die Energie-Eigenwerte sind dann gerade die Summe der Zustandsenergien aus Rotation und Schwingung\sidenote{Wir nehmen hier einen harmonischen Oszillator und einen starren Rotator an!}
+Bislang haben wir nur die Vibrationsbewegung betrachtet. Ein Molekül kann aber auch rotieren, wie wir im letzten Kapitel gesehen haben. Außerdem muss bei optischen Übergängen der Drehimpuls erhalten bleiben. Das Photon trägt einen Drehimpuls von 1 und der Gesamt-Drehimpuls eines Moleküls setzt sich zusammen aus der Rotationsbewegung (letztes Kapitel) und dem Drehimpuls der Elektronen und des Kernspins. Weiterhin kann auch eine Biege-Schwingung einen Drehimpuls besitzen.
+
+Betrachten wir zunächst die Gesamt-Energie aus Rotation und Vibration, und gehen wir davon aus, dass diese beiden Bewegungen sich nicht gegenseitig beeinflussen, also nicht gekoppelt sind. Die Energie-Eigenwerte sind dann gerade die Summe der Zustandsenergien aus Rotation und Schwingung\sidenote{Wir nehmen hier einen harmonischen Oszillator und einen starren Rotator an!}
 \begin{equation}
 E (\nu, J) = E_\text{vib}(\nu) + E_\text{rot}(J) = \hbar \omega_0 \left(\nu + \frac{1}{2} \right) + h c \, B J \left( J+1 \right) \label{eq:vib_rot_simple}
 \end{equation}
 mit der Rotations-Quantenzahl $J$ und der Vibrations-Quantenzahl $\nu$. Der energetische Abstand der Vibrationszustände ist mit etwa $1000$~cm$^{-1}$  größer als der der Rotationszustände mit etwa $100$~cm$^{-1}$. Man kann sich also vorstellen, dass nun jeder Schwingungszustand mit einer Sequenz von Rotationszuständen dekoriert ist.
 
-Die Auswahlregeln sind zunächst dieselben wie wir sie bereits für die beiden Prozesse separat diskutiert hatten. Hinzu kommt die Möglichkeit, dass nichts passiert, also sich nur die andere Quantenzahl verändert. Damit haben wir
+Die Auswahlregeln sind zunächst dieselben wie wir sie bereits für die beiden Prozesse separat diskutiert hatten: $\Delta \nu = \+, 1$ (dieses Kapitel) und $\Delta J = \pm 1$ (letztes Kapitel). Hinzu kommt die Möglichkeit, dass nichts passiert, also sich nur die andere Quantenzahl verändert. Damit haben wir 
 \begin{equation}
  \Delta \nu = 0, \pm 1 \quad \text{und} \quad \Delta J = 0, \pm 1  \quad ,
 \end{equation}
@@ -214,30 +216,31 @@ aber nicht alle Kombinationen sind möglich oder interessant.
 
 \paragraph{Nichts passiert} Der Fall $\Delta \nu = \Delta J = 0$ ist langweilig.
 
-\paragraph{Reine Rotationsübergänge} Falls $\Delta \nu = 0$ ändert sich nur der Rotationszustand. Dies ist die Situation, die wir im letzten Kapitel besprochen haben, und führt zu Linien  in einem anderen Spektralbereich, bei etwa $\bar{\nu} \approx 100$~cm$^{-1}$.
-
-
-
-\paragraph{Reine Schwingungsübergänge} Am Anfang dieses Kapitel haben wir den  harmonischen Oszillator betrachtet unter der Annahme $J=0$. Dies schließt $\Delta J = 0$ mit ein. Bei einem von Null verschiedenen $J$ muss sich dieses aber bei einem Schwingungsübergang ändern, zumindest für eine zweiatomiges Molekül. Eine höhere Schwingungsanregung ändert den mittleren Kern--Kern--Abstand und somit das Trägheitsmoment. Die Drehimpulserhaltung verlangt dann, dass sich die Rotationsquantenzahl $J$ ändert. $\Delta J = 0$ ist also verboten für einfache, zu symmetrische Moleküle, andernfalls erlaubt. Wenn diese Übergänge erlaubt sind, dann führen sie zu einer einzigen Linie im Spektrum bei $ \bar{\nu}_0 = (\hbar \omega_0)/(h c) $, analog dem reinen Schwingungsspektrum. Diese wird 'Q-Zweig' genannt. 
+\paragraph{Reine Rotationsübergänge} Falls $\Delta \nu = 0$ ändert sich nur der Rotationszustand. Dies ist die Situation, die wir im letzten Kapitel besprochen haben, und führt zu Linien  in einem anderen Spektralbereich, bei etwa $\bar{\nu} \approx 100$~cm$^{-1}$. Bei einer Absorption erhöht sich sowohl die Energie als auch die Drehimpuls-Quantenzahl des Moleküls.
 
 \begin{marginfigure}
 \inputtikz{\currfiledir rot_vib}
 \caption{Rotations-Vibrations-Übergänge liefert die P, Q, R-Zweige im Spektrum.}
 \end{marginfigure}
 
-\paragraph{P-Zweig} Falls $\Delta J = -1$ ist, und $\Delta \nu = +1$ (in Absorption eines IR Photons) oder $-1$ (in Emission eines IR Photons), dann führen diese Übergänge zum sogenannten P-Zweig. Die Linienpositionen sind
+\paragraph{P-Zweig} Falls  $\Delta \nu = +1$ (in Absorption eines IR Photons) oder $-1$ (in Emission eines IR Photons) und $\Delta J = -1$ ist,  dann führen diese Übergänge zum sogenannten P-Zweig. Die Linienpositionen sind
 \begin{equation}
  \frac{\Delta E}{h c} = \frac{1}{h c} \left( E(\nu +1, J -1) - E(\nu, J) \right) = \frac{\hbar \omega_0}{h c}   - 2 B J \quad .
 \end{equation}
-Wir erhalten also eine äquidistante Schar von Linien, völlig analog dem reinen Rotationsspektrum, insbesondere auch im dort besprochenen Verlauf der Amplituden. Der einzige Unterschied ist das negative Vorzeichen. Die Linienschar ist also gespiegelt gegenüber dem THz-Spektrum und beginnt an der reinen Schwingungslinie $\bar{\nu}_0 $.
-
-
+Wir erhalten also eine äquidistante Schar von Linien, völlig analog dem reinen Rotationsspektrum, insbesondere auch im dort besprochenen Verlauf der Amplituden. Der einzige Unterschied ist das negative Vorzeichen. Die Linienschar ist also gespiegelt gegenüber dem THz-Spektrum und beginnt an der reinen Schwingungslinie $\bar{\nu}_0 $. $\Delta J = -1$ ist sowohl bei  Absorption als auch Emission eines Photons, da bei der quantenmechanischen Addition von Drehimpulsen die neue Drehimpuls-Quantenzahl ja nicht vollständig festgelegt ist.
 
 \paragraph{R-Zweig} Analog zum P-Zweig, nur mit  $\Delta J = +1$ nur mit den Linienpositionen
 \begin{equation}
  \frac{\Delta E}{h c} =  \bar{\nu}_0   + 2 B ( J +1)
 \end{equation}
-also in der gleichen Orientierung wie das THz-Spektrum und bei $\bar{\nu}_0 $ beginnend.
+also in der gleichen Orientierung wie das THz-Spektrum und bei $\bar{\nu}_0 $ beginnend. 
+
+\paragraph{Q-Zweig} Die  quantenmechanischen Addition von Drehimpulsen würde auch $\Delta J = 0$ als mögliches Ergebnis erlauben, also reine Schwingungsübergänge. Wenn man das Übergangs-Matrixelement aber ausrechnet, dann findet man, dass $\Delta J = 0$ nur möglich ist, falls das Übergangs-Dipolmoment eine Komponenten senkrecht auf die Drehachse hat. Dies ist bei 'einfachen' Molekülen wie \ch{HCl} nicht der Fall. Solch eine Komponente kann durch Biege-Schwingungen oder Elektronenwellenfunktionen mit einer passenden Drehimpuls-Komponente hervorgerufen werden. Wenn diese Übergänge erlaubt sind, dann führen sie zu einer einzigen Linie im Spektrum bei $ \bar{\nu}_0 = (\hbar \omega_0)/(h c) $, analog dem reinen Schwingungsspektrum. Diese wird 'Q-Zweig' genannt. 
+
+% Das ist so mehr falsch als richtig XXXX 
+%Ein intuitives Argument für das Verbot von $\Delta J = 0$ ist folgendes: Bei einer Schwingungsanregung ändert sich der mittleren Kern--Kern--Abstand und somit das Trägheitsmoment. Die Drehimpulserhaltung verlangt dann, dass sich die Rotationsquantenzahl $J$ ändert. $\Delta J = 0$ ist also verboten für einfache, zu symmetrische Moleküle. 
+
+
 
 Mit diesen Überlegungen können wir das am Anfang des Kapitels gezeigte Spektrum zumindest qualitativ erklären.
 
