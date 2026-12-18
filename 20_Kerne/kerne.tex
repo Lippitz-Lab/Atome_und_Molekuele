@@ -1,33 +1,401 @@
 \renewcommand{\chapterauthors}{Markus Lippitz}
-\renewcommand{\lastmod}{13. September 2026}
+\renewcommand{\lastmod}{18. Dezember 2026}
 
 \addtocontents{toc}{\protect\addvspace{\baselineskip}}
 
 \chapter{Kernphysik (Kurzfassung)}
 
 
-
 \section{Ziele}
 
-% \begin{itemize}
-% \item Sie können die Raman-Streuung im Dipol-Modell und als inelastische Streuung an einem virtuellen Zustand erklären.
+\begin{itemize}
+\item Sie können Bindungsenergie, Massendefekt und Kernpotenzial mit beobachtbaren Eigenschaften stabiler Kerne verbinden.
+\item Sie können Tröpfchen- und Schalenmodell als komplementäre Modelle für Kernphänomene vergleichen.
+\item Sie können die wichtigsten Zerfälle und Kernreaktionen anhand von Erhaltungssätzen und Energiebilanzen beschreiben.
+\end{itemize}
 
-% \item Sie können das Raman-Spektrum einfacher Moleküle wie das untenstehende erklären und daraus Eigenschaften der Rotation und Vibration sowie des Kernspins berechnen.
 
-% \end{itemize}
 
 \begin{figure}
-% \inputtikz{\currfiledir fig_n2_raman}
-% \caption{Raman-Spektrum von \ch{N2} in der Atmosphäre gemessen mit einem Laser der Wellenlänge 354.8~nm. Im Q-Zweig überlappen viele Linien, die hier nur als graue Fläche dargestellt sind. Daten aus \cite{Liu14_OE_N2}. }
+    \inputtikz{\currfiledir nuklidkarte}
+    \caption{Nuklid- oder Isotopenkarte. Die stabilen Isotope (schwarz) liegen auf einer leicht gekrümmten Kurve  $N\gtrsim Z$. Je weiter die Nuklide davon abweichen, desto schneller zerfallen sie in der Regel.
+    \label{fig:kerne_nuklidkarte}}
+\end{figure}
+\section{Überblick}
+
+Dieses Kapitel gibt eine kurze Einführung in die Kernphysik. Warum sind manche Kerne stabil und andere instabil? Abbildung  \ref{fig:kerne_nuklidkarte} zeigt die Stabilität der Nuklide. Wie wandeln sich Kerne um und welche Energie wird dabei frei oder benötigt? Wir werden zwei einfache Modelle für Kerne besprechen, das Bethe-Weizsäcker-Tröpfchenmodell und das Schalenmodell, ähnlich zu einem Teilchen im Kasten. Die Arten des radioaktiven Zerfalls werden beschrieben, $\alpha$-, $\beta$- und $\gamma$-Zerfall. Und wir betrachten wichtige Kernreaktion, die zur Kern-Spaltung und Kern-Fusion führen. Kurze Darstellungen finden sich in \cite{Knight_physics}, \cite{Haliday_Resnick}, ausführlicher in \cite{Demtröder_ep4} oder in \cite{Povh} und \cite{Mayer-Kuckuk}.
+
+
+
+\section{Vokabeln}
+
+\begin{margintable}
+    \begin{tabular}{rcc}
+    Eigenschaft & Proton & Neutron \\
+    \hline
+    Symbol & \ch{p} & \ch{n} \\
+    Masse (MeV/c$^2$) & 938.272 & 939.565 \\
+    Masse (u) & 1.007 276 & 1.008 665 \\
+    Ladung (e) & 1 & 0 \\
+    Spin & 1/2 & 1/2 \\
+    $g$-Faktor & 5.5857 & -3.8261 \\
+    Lebensdauer & $>$ 10$^{33}$ a & 880.2 s  \\
+    \end{tabular}
+    \caption{Eigenschaften von (freien) Protonen und Neutronen.}
+\end{margintable}
+
+Ein Atomkern des Elements \ch{X} besteht aus $Z$ Protonen und $N$ Neutronen, zusammen $A=Z+N$ Nukleonen. Das schreibt man als \ch{^A_ZX_N} oder auch \ch{^A_ZX} oder \ch{^AX}. $Z$ nennt man Ordnungszahl oder Kernladungszahl, $N$ Neutronenzahl und $A$ Massenzahl. Dabei bestimmt $Z$ die chemische Identität also \ch{X}. 
+
+Isotope sind Nuklide mit gleicher Ordnungszahl $Z$, aber unterschiedlicher Neutronenzahl $N$. Isobare sind Nuklide mit gleicher Massenzahl $A$, aber unterschiedlicher Ordnungszahl $Z$. Isomere sind Kerne mit gleicher $Z$ und $A$, aber unterschiedlichen angeregten Kern-Zuständen (dazu unten mehr). Atome mit $Z = 1 \dots 92$ kommen natürlich vor, alle weiteren sind im Wesentlichen künstlich hergestellt. Man findet, dass die stabilen Nuklide ungefähr $Z/N \approx 1$ für leichte Kerne und $Z/N \approx 0.6$ für schwere Kerne haben. Die meisten stabilen Nuklide haben gerade $Z$ und gerade $N$.
+
+Die Größe eines Kerns wird durch den Kernradius $R$ beschrieben, der näherungsweise mit der Massenzahl $A$ skaliert 
+\begin{equation}
+    R \approx R_0 A^{1/3} \qquad \text{mit} \qquad R_0 \approx \SI{1.2}{fm}. 
+\end{equation}
+Die Atom-Masse ist ungefähr
+\begin{equation}
+    m_\mathrm{Atom} \approx A \cdot  u \qquad \text{mit} \qquad u =  \SI{1.66e-27}{kg} =  \SI{931.5}{MeV/c^2}
+\end{equation}
+mit der atomaren Masseneinheit $u$, die als ein Zwölftel der Masse eines neutralen Kohlenstoff-12-Atoms \ch{^{12}_6C} definiert ist. Eine angenehme Einheit für die Masse ist \si{MeV/c^2}. Die Dichte des Kerns ist damit fast konstant, $\rho \approx \SI{2.3e17}{kg/m^3}$. 
+
+
+ \section{Die starke Kraft}
+
+Die starke Kraft ist die fundamentale Wechselwirkung, die die Nukleonen im Kern zusammenhält. Sie ist eine der vier bekannten fundamentalen Wechselwirkungen, neben der elektromagnetischen, der schwachen und der Gravitationskraft. Die starke Wechselwirkung wirkt zwischen allen Nukleonen (nicht aber auf Elektronen), ist aber nur auf sehr kurze Distanzen wirksam (einige Femtometer). Sie ist anziehend bei mittleren Abständen (ca. 1.5 fm), aber abstoßend bei sehr kleinen Abständen (unterhalb etwa 0.5 fm). Eine typische Tiefe des Kernpotentials beträgt  etwa \SI{-50}{MeV} pro Nukleon.  Die starke Wechselwirkung hängt vom Spin der Nukleonen ab, und von einer Größe, die man Isospin nennt (dazu unten mehr), aber näherungsweise nicht von der Ladung. Die starke Wechselwirkung unterscheidet also nicht zwischen Protonen und Neutronen.
+
+
+\section{Massendefekt und Bindungsenergie}
+
+\begin{marginfigure}
+m(\ch{^{56}_{26}Fe}) = \SI{55.9349375}{u}
+
+\begin{align*}
+B = & Z \Delta_H + N \Delta_n - \Delta  \\
+= & \left[ 26 \cdot 7.29 + 30 \cdot 8.07 - \right. \\
+&  \left. (55.9349375 - 56) \cdot  931.5
+\right] \rm{MeV} \\
+= & \SI{492.2}{MeV} \approx \SI{8.79}{MeV} \text{ pro Nukleon}.
+\end{align*}
+
+\caption{Beispiel zur Berechnung der Bindungsenergie}
+\end{marginfigure}
+
+
+
+Die Ruhemasse eines Kerns ist kleiner als die Summe der Ruhemasse seiner freien Nukleonen. Die Differenz heißt Massendefekt $\Delta m$ und entspricht wegen der Einsteinschen Äquivalenz von Masse und Energie der Bindungsenergie $B$:
+\begin{equation}
+B = \left(Z m_p + N m_n + Z m_e - m_\mathrm{Atom}\right)c^2 
+= \left(Z m_H + N m_n  - m_\mathrm{Atom}\right)c^2 . \label{eq:Kerne:Bindungsenergie}
+\end{equation}
+Dabei wird die Masse $m_\mathrm{Atom}$ verwendet, inklusiver der Elektronen. Es gilt auch $m_p + m_e = m_H  = \SI{1.00782503}{u}$. Positive Bindungsenergie $B>0$ bedeutet, dass Energie zugeführt werden muss, um den Kern in freie Nukleonen zu zerlegen.  Typische Bindungsenergie liegen im Bereich von etwa 8 MeV pro Nukleon. Die Energien sind also um Größenordnungen größer als die der Elektronen in Atomen, die im Bereich von \si{eV} bis  \si{keV} liegen. Die Bindungsenergie erreicht ihr Maximum bei mittleren Massenzahlen, im Bereich von Eisen und Nickel. Leichte Kerne gewinnen bei Fusion Bindungsenergie, schwere Kerne bei Spaltung.
+
+Das Verhältnis von Bindungsenergie pro Nukleon $B/A$ und Nukleonenmasse (ca. 939 MeV/c$^2$) ist im Bereich von 0.1 bis 1 Prozent. Die Rechnung der Bindungsenergie nach Gl.~\ref{eq:Kerne:Bindungsenergie} verlangt also eine eher hohe Anzahl an signifikanten Stellen. Es rechnet sich daher oft einfacher, wenn man den \emph{Massenexzess} $\Delta$ einführt, der die Differenz zwischen Atommasse und Massenzahl mal atomaren Masseneinheit $u$ als Energie angibt:
+\begin{equation}
+\Delta = (m_\mathrm{Atom} - A \cdot u) \cdot c^2.
+\end{equation}  
+und analog dem Massenexzess des Wasserstoff-Atoms $\Delta_H = \SI{7.29}{MeV}$ und des Neutrons $\Delta_n = \SI{8.07}{MeV}$. Dann kann man die Bindungsenergie auch schreiben als
+\begin{equation}
+B_\mathrm{Atom} = Z \Delta_H + N \Delta_n - \Delta_\mathrm{Atom}
+\end{equation}
+
+
+
+
+\begin{figure}
+    \inputtikz{\currfiledir binding_energy}
+    \caption{Bindungsenergie pro Nukleon für die stabilen Nukleonen (fett) im Vergleich zum Bethe-Weizsäcker-Modell (dünn). Die Skalierung wechselt bei $A=30$.}
 \end{figure}
 
 
+\section{Tröpfchenmodell}
+
+Da die Dichte des Kerns fast konstant ist, kann man den Kern als Flüssigkeitströpfchen auffassen. Das Modell geht auf C.F. von Weizsäcker und H.A. Bethe zurück und berechnet die Bindungsenergie $B(A,Z)$ eines Kerns \ch{^A_ZX} als Summe von Termen, die verschiedene physikalische Effekte berücksichtigen.
+
+\paragraph{Volumenanteil} Jedes Nukleon bindet sich an seine Nachbarn. Aber jedes Nukleon hat (zumindest im Inneren des Tröpfchens) die gleiche Anzahl Nachbarn. Daher  ist dieser Anteil der Bindungsenergie insgesamt proportional zu $A$
+\begin{equation}
+B_V = a_V A 
+\end{equation}
+
+\paragraph{Oberflächenanteil} Nukleonen an der Oberfläche haben weniger Nachbarn und damit weniger Bindung. Der Oberflächenanteil ist daher negativ und proportional zur Oberfläche, also $A^{2/3}$:
+\begin{equation}
+B_S = - a_S A^{2/3}.
+\end{equation}
+
+\paragraph{Coulomb-Energie} Protonen stoßen sich gegenseitig ab. Die Coulomb-Energie ist daher negativ und proportional zu $Z^2$, da jedes Proton mit allen anderen wechselwirkt, und umgekehrt proportional zum Kernradius $R \propto A^{1/3}$:
+\begin{equation}
+B_C = - a_C \frac{Z^2}{A^{1/3}}.
+\end{equation}
+
+\paragraph{Asymmetrie-Energie} Die Asymmetrie-Energie berücksichtigt die empirische Tatsache, dass Kerne mit einer ungleichen Anzahl von Protonen und Neutronen weniger stabil sind. Sie ist negativ und proportional zum Quadrat der Asymmetrie $(A-2Z)^2$:
+\begin{equation}
+B_{\mathrm{sym}} = - a_{\mathrm{sym}} \frac{(A-2Z)^2}{A}.
+\end{equation}
+
+\paragraph{Paarungsenergie} Wir hatten oben gesehen, dass Kerne mit gerader Protonenzahl und/oder gerader Neutronenzahl besonders stabil sind. Dieser Effekt wird durch die Paarungsenergie  beschrieben:
+\begin{equation}
+B_{\delta}(A,Z) = \begin{cases}
++a_p A^{-1/2} & \text{gerade $Z$ und gerade $N$} \\
+0 & \text{ungerade $A$} \\
+-a_p A^{-1/2} & \text{ungerade $Z$ und ungerade $N$}            
+\end{cases}
+\end{equation}
+
+Alle diese Terme zusammen ergeben die semi-empirische Bethe-Weizsäcker-Formel, die die Bindungsenergie eines Kerns \ch{^A_ZX} beschreibt:
+\begin{equation}
+B(A,Z) =
+a_V A
+-a_S A^{2/3}
+-a_C \frac{Z^2}{A^{1/3}}
+-a_{\mathrm{sym}} \frac{(A-2Z)^2}{A}
++B_{\delta}(A,Z) 
+\end{equation}
+Die Konstanten ergeben sich durch Anpassung an die experimentell gemessenen Kernmassen.
+
+\begin{margintable}
+\begin{tabular}{l@{\hspace{1em}}r@{,}l}
+    Koeffizient & \multicolumn{2}{c}{Wert} \\
+    \hline
+    $a_V$ & 15 & 8 MeV \\
+    $a_S$ & 18 & 3 MeV \\
+    $a_C$ & 0 & 714 MeV \\
+    $a_{\mathrm{sym}}$ & 23 & 2 MeV \\
+    $a_p$ & 12 & 0 MeV
+\end{tabular}
+\caption{Koeffizienten der Bethe-Weizsäcker-Formel.}
+\end{margintable}
+
+Die Formel beschreibt empirisch den  Verlauf der Bindungsenergie, insbesondere bei großen Kernen. So können wir beispielsweise die Energie berechnen, die bei Kernumwandlungen gewonnen werden kann. Die Formel erklärt auch, warum Kerne mit geradem $Z$ und $N$ besonders stabil sind, und warum die stabilen Kerne für leichte Elemente ungefähr $N \approx Z$ haben, während für schwere Elemente $N>Z$ gilt. Es macht aber keine Aussage, wie Kernzerfälle ablaufen, oder wie es zu den 'magischen Zahlen' kommt, die wir in den experimentell beobachteten Kernmassen sehen. Dazu brauchen wir ein anderes Modell, das Schalenmodell.
+
+
+
+\section{Schalenmodell}
+
+Die starke Kraft bindet die Nukleonen in Kern, aber sie ist kurzreichweitig. Jedes Nukleon bewegt sich daher näherungsweise in einem mittleren Kernpotenzial, das durch die anderen Nukleonen erzeugt wird. Die Form des Potenzials ist näherungswiese kugelsymmetrisch. Radial kann man verschiedene Annahmen machen, beispielsweise ein Kastenpotenzial, ein harmonisches Oszillatorpotenzial oder das Woods-Saxon-Potenzial:
+\begin{equation}
+    V(r) = \frac{-V_0}{1+\exp\left(\frac{r-R}{a}\right)}
+\end{equation}
+wobei sich $R$ aus der Massenzahl $A$ ergibt und $a \approx \SI{0.5}{fm}$ das Ausschmieren des Potenzials beschreibt. Die Tiefe $V_0$ ist etwa \SI{50}{MeV}.
+
+\begin{marginfigure}
+    \inputtikz{\currfiledir nuklidkarte_magic}
+    \caption{Die stabilen Isotope der Nuklidkarte häufen sich bei den 'magischen' Zahlen 2, 8, 20, 40, etc.}
+\end{marginfigure}
+
+
+Für dieses Potential sucht man die Eigen-Energien der Nukleonen. Im harmonischen Potential ergibt sich
+\begin{equation}
+    E_{n,l} = \hbar \omega \left(\lambda +\frac{3}{2}\right)
+    =  \hbar \omega \left(2n+l+\frac{3}{2}\right)
+\end{equation}
+mit $\lambda = 2n_r+l$, der radialen Quantenzahl $n_r=0,1,2,\dots$ und der Drehimpuls-QZ $l=0,1,2,\dots$. Die Zustände sind entartet. Diese Entartung wird in einem endlich tiefen kugelsymmetrischen Potential aufgehoben, aber die Quantenzahlen $n_r$ und $l$ bleiben erhalten. Man bezeichnet die $l$-Zahl wie bei Elektronen in Atomen mit den Buchstaben $s,p,d,f\dots$. 
+
+\begin{marginfigure}
+    \inputtikz{\currfiledir potentiale}
+    \caption{Woods-Saxon-Potenzial für Neutronen und Protonen (Zahlenwerte für \ch{^{208}Pb})}
+    \label{fig:kerne:potentiale}
+\end{marginfigure}
+
+
+Dies erklärt die magischen Zahlen $2,8,20,40,70\dots$ noch nicht. Es war die Idee von Maria Goeppert-Mayer und Hans Jensen, dass man die Spin-Bahn-Kopplung berücksichtigen muss. Jedes Nukleon hat einen Spin $s=1/2$, der mit dem Bahndrehimpuls $l$ koppelt. Das ist analog zu den Elektronen im Atom, nur dass sie dort über die elektromagnetische  Wechselwirkung koppeln, während die Nukleonen über die starke Wechselwirkung koppeln. Der Energie-Beitrag der Spin-Bahn-Kopplung ist im Kern viel größer und verändert die Reihenfolge der Zustände.
+
+\begin{figure}
+    \inputtikz{\currfiledir schalenmodell}
+    \caption{Zustände für Protonen und Neutronen im Schalenmodell. Zahlenwerte für \ch{^{40}Ca}. DIe Zustände des 3d harmonischen Oscillators (QZ $\lambda$) spalten auf nach den Quantenzahlen $n$ und $l$. Die Spin-Bahn-Kopplung führt dann zur Quantenzahl $j$. So ergeben sich dei magischen Zahlen als Summe der Zustände. Die Protonen-Zustände sind leicht verschoben aufgrund der zusätzlichen Coulomb-Wechselwirkung. Inspiriert von  \cite{Mayer-Kuckuk} Abb.~80.
+    \label{fig:kerne:schalenmodell}}
+\end{figure}
+
+
+Der Gesamtdrehimpuls ist $j = l \pm 1/2$. Die Zustände sind dann nach $j$ entartet, also $2j+1$-fach. Die Energie hängt von $j$ ab, und die Zustände mit $j=l+1/2$ liegen energetisch niedriger als die Zustände mit $j=l-1/2$. Damit ergibt sich eine andere Reihenfolge der Energieniveaus, die zu den beobachteten magischen Zahlen führt (siehe Abbildung  \ref{fig:kerne:schalenmodell}).
+
+Für die Protonen gibt es zusätzlich die Coulomb-Abstoßung,  wobei man die homogene Ladungsverteilung der anderen Protonen im Kern berücksichtigt muss.  Außerhalb des Kerns erzeugt die Coulomb-Abstoßung einen 'Coulomb-Wall' mit positivem Potential, der gegen Unendlich wie $1/r$ auf Null abfällt (siehe Abbildung \ref{fig:kerne:potentiale}). Die Columb-Wechselwirkung führt auch  zu einer leichten Verschiebung der Energieniveaus in Abb. \ref{fig:kerne:schalenmodell}
+
+
+% \begin{marginfigure}
+%     \inputtikz{\currfiledir c12}
+%     \caption{Besetzung der Niveaus von \ch{^{12}C}-Isobaren.
+%     \label{fig:kerne:c12}}
+% \end{marginfigure}
+
+Bei niedriger Kernladungszahl ($Z \lesssim 20$) ist die Coulomb-Abstoßung klein, und die Protonen- und Neutronen-Energieniveaus liegen fast gleich. Durch das Pauli-Prinzip kann jeder Zustand nur von $2j+1$ Nukleonen einer Sorte besetzt werden.  
+
+%Betrachten wir die Isobaren \ch{^{12}B}, \ch{^{12}C} und \ch{^{12}N}. Sie haben alle $A=12$ Nukleonen, aber unterschiedliche $Z$ und $N$. Bei \ch{^{12}C} gibt es gleich viel Protonen wie Neutronen, bei \ch{^{12}B} gibt es ein Neutron mehr, und bei \ch{^{12}N} ein Proton mehr. \ch{^{12}C} hat die niedrigste Gesamt-Energie oder Masse. Kleine Kerne sind stabil, wenn sie gleich viel Neutronen wie Protonen haben.  Wir werden unten sehen, dass  \ch{^{12}B} und \ch{^{12}N} durch einen $\beta$-Zerfall in \ch{^{12}C} umgewandelt werden. Genau wie das Elektron eines Atoms in einen niederegen Zustand übergeht, kann auch ein Kern in einer energetisch günstigeren Zustand übergene, nur dass sich dabei ein Nukleon in ein anderes umwandelt (siehe Abb.  \ref{fig:kerne:c12}).
+
+
+Bei hoher Kernladungszahl ($Z > 20$) ist die Coulomb-Abstoßung groß, und die Protonen-Energieniveaus liegen höher als die Neutronen-Energieniveaus. Damit sind die stabilen Kerne protonenarm, also $N>Z$. Der $\beta$-Zerfall kann aber weiterhin Nukleonen umwandeln, wenn dies energetisch günstiger ist. 
+
+
+\section{Radioaktivität}
+
+Wie schon die Nuklidkarte zeigt, sind viele Kerne instabil. Sie wandeln sich spontan in andere Kerne um, wobei Energie frei wird. Beim $\alpha$-Zerfall wird ein Heliumkern emittiert (also zwei Protonen und zwei Neutonen), beim $\beta$-Zerfall ein Elektron oder Positron zusammen mit einem Neutrino oder Antineutrino und beim $\gamma$-Zerfall ein energiereiches Photon. Beim $\gamma$-Zerfall ändert sich also die Position in der Nuklidkarte nicht. $\alpha$- und $\beta$-Zerfälle beschreiben Wege durch die Nuklidkarte  (Zerfallsreihen), die hin zum Maximum der Bindungsenergie pro Nukleon führen (ca. Eisen). 
+
+
+
+\section{Zerfallsgesetz und Halbwertszeit}
+
+Kernzerfälle verlaufen spontan und können nicht direkt durch äußeren Einfluss ausgelöst werden. Kernzerfälle müssen also als statistische Prozesse beschrieben werden. Die Wahrscheinlichkeit, dass ein Kern in einem Zeitintervall $dt$ zerfällt, ist proportional  zur Anzahl der Ausgangs-Kerne $N(t)$:
+\begin{equation}
+d N = -\lambda N(t) \, d t
+\end{equation}
+wobei $\lambda$ die Zerfallskonstante ist. Die Lösung dieser Differentialgleichung ist das Zerfallsgesetz
+\begin{equation}
+N(t) = N_0 \, e^{-\lambda t}.
+\end{equation}  
+Man kann die Zerfallszeit $\tau = 1/\lambda$ definieren, die die mittlere Lebensdauer eines Kerns beschreibt. Die Halbwertszeit $T_{1/2}$ ist die Zeit, nach der die Hälfte der Kerne zerfallen ist 
+\begin{equation}
+    N(T_{1/2}) = \frac{N_0}{2} = N_0 e^{-\lambda T_{1/2}}.
+\end{equation}
+Sie ist gegeben durch
+\begin{equation}
+T_{1/2} = \frac{\ln 2}{\lambda} = \tau  \ln 2 
+\end{equation}  
+Die Aktivität $A(t)$ ist die Anzahl der Zerfälle pro Zeit:
+\begin{equation}
+A(t) = -\frac{d N}{d t} = \lambda N(t) = A_0 e^{-\lambda t}.
+\end{equation}
+Die Einheit der Aktivität ist Bequerel \si{Bq} = \si{1/s} oder veraltet Curie \si{Ci} = \SI{3.7e10}{Bq}.
+
+
+
+\section{\texorpdfstring{$\alpha$}{Alpha}-Zerfall}
+
+
+Beim $\alpha$-Zerfall sendet ein Kern ein Helium-Kernfragment aus, also zwei Protonen und zwei Neutronen 
+\begin{equation}
+    \ch{^A_ZX} \, \rightarrow \, \ch{^{A-4}_{Z-2}Y} \, + \, \ch{^4_2He}.
+\end{equation}
+Um 1900 entdeckten Rutherford und Geiger, dass die $\alpha$-Teilchen eine kinetische  Energie haben, die vom Ausgangs-Kern (Mutterkern) abhängt.  Sie liegt typischerweise im Bereich von \SI{4}{MeV} bis \SI{9}{MeV}.
+
+\begin{marginfigure}
+    \inputtikz{\currfiledir tunneling}
+    \caption{Das metastabil gebundene $\alpha$-Teilchen muss noch durch die Coulomb-Barriere tunneln.}
+\end{marginfigure}
+
+Die quantenmechanische Erklärung des $\alpha$-Zerfalls geht auf George Gamow zurück. In einem schweren Atomkern gewinnt man manchmal aufgrund des Massendefekt einige MeV, wenn ein $\alpha$-Teilchen vom restlichen kern abgetrennt wird. Zunächst befindet sich das $\alpha$Teilchen jedoch noch innerhalb des Mutterkerns und ist durch das Kernpotential gebunden. Es stellt somit einen metastabilen Zustand dar. Seine Energie liegt zwar unterhalb der Coulombbarriere, die es am Verlassen des Kerns hindert, aber oberhalb der Energie des entsprechenden Endzustands aus Tochterkern und freiem $\alpha$-Teilchen. Ein klassischer Austritt ist daher nicht möglich. Aufgrund des quantenmechanischen Tunneleffekts kann das $\alpha$-Teilchen jedoch die Coulombbarriere mit einer endlichen Wahrscheinlichkeit durchdringen und den Kern verlassen. Dieser Vorgang wird als $\alpha$-Zerfall bezeichnet.
+
+Die Zerfallswahrscheinlichkeit und damit die Lebensdauer des Mutterkerns kann durch die Tunnel-Wahrscheinlichkeit $T$ erklärt werden.  Die Quantenmechanik zeigt, dass sie exponentiell mit dem Integral über den klassisch verbotenen Bereich der Potentialbarriere abnimmt:
+\begin{equation}
+\ln \left| T \right|^2 \approx -2   \int\limits_{\text{Barriere}} \sqrt{\frac{2m(V(x) - E_\alpha)}{\hbar^2}} \, dx 
+\end{equation}
+mit der Energie $E_\alpha$ des $\alpha$-Teilchens und der Barrieren-Potential $v(x)$, das von der Kernladung abhängt. Damit liefert das Gamow-Modell eine Erklärung für den experimentell beobachteten Zusammenhang zwischen der Zerfallsenergie und der Lebensdauer von $\alpha$-Strahlern.
+
+\begin{marginfigure}
+    \inputtikz{\currfiledir gamow}
+    \caption{Die Zerfallszeit der $\alpha$-Strahler skaliert mit der Energie der Teilchen wie von Gamow-Modell vorhergesagt. (Daten aus \cite{Gallagher57}).}
+\end{marginfigure}
+
+
+\section{\texorpdfstring{$\beta$}{Beta}-Zerfall}
+
+Beim $\beta$-Zerfall wird der Mutterkern spontan unter Erhaltung der Massenzahl $A$ umgewandelt, also isobar. Dabei wird ein $\beta$-Teilchen (hochenergetisches Elektron $e$ oder Positron $e^+$) emittiert, sowie ein (Anti-)Elektron-Neutrino $\nu_e$ bzw. $\bar{\nu}_e$.
+Es gibt drei Varianten:
+\begin{description}
+    \item[$\beta^-$-Zerfall:] $\ch{^A_ZX} \,  \rightarrow \, \ch{^A_{Z+1}X'} \, + \, e^- \, + \, \bar{\nu}_e$ \ \ bzw.\ \ $n\rightarrow p + e^- + \bar{\nu}_e$
+ \item[$\beta^+$-Zerfall:] $\ch{^A_ZX} \, \rightarrow \, \ch{^A_{Z-1}X'}  \, + \, e^+  \, + \, \nu_e$ \ \ bzw.\  \ $p\rightarrow n + e^+ + \nu_e$
+ \item[Elektroneneinfang:] $\ch{^A_ZX}  \, + \, e^- \, \rightarrow  \, \ch{^A_{Z-1}X'}  \, + \, \nu_e$ \ \  bzw.\  \ $p + e^-\rightarrow n + \nu_e$
+\end{description}
+Beim $\beta^-$-Zerfall wandelt sich ein Neutron $n$ in ein Proton $p$ um und sendet ein Elektron $e^-$ und ein Elektron-Antineutrino $\bar{\nu}_e$ aus. Beim $\beta^+$-Zerfall geht ein Proton in ein Neutron über, wobei ein Positron $e^+$ und ein Elektron-Neutrino $\nu_e$ entstehen. Der Elektronen-Einfang verwendet ein Elektron aus der K-Schale (manchmal auch L-Schale) und kommt eigentlich nur in Sternen vor. 
+
+
+Das Neutrino ist experimentell nur schwer nachzuweisen. Pauli postulierte es 1931, um die scheinbare Verletzung von Erhaltungssätzen zu erklären.
+Die Beobachtung zeigt eine kontinuierliche Energieverteilung der $\beta$-Teilchen. Wäre beim Zerfall nur das Elektron oder Positron beteiligt, müssten Energie und Impuls festgelegt sein. Auch ändert sich der Spin des Kerns nicht, obwohl das Elektron ein Spin $1/2$ davon trägt. 
+Das Elektron-Neutrino $\nu_e$ hat keine elektrische Ladung. Seine Masse ist äußerst klein, aber von null verschieden (aktuell $< 2 $eV/c$^2$). Im nächsten Kapitel zur Teilchenphysik werden wir noch zwei weitere Neutrinos kennenlernen. Dabei werden wir auch die schwache Wechselwirkung besprechen, die vierte fundamentale Wechselwirkung, die den $\beta$-Zerfall verursacht. Darüber hinaus werden wir die Quarks als Bausteine der Protonen und Neutronen vorstellen und so die Umwandlung von Protonen in Neutronen und umgekehrt erklären.
+
+Bereits bei den Massen der Kernbausteine konnten wir feststellen, dass Neutronen schwerer sind als Protonen. Die Massendifferenz von \SI{1.293}{MeV/c^2} wird teilweise durch die Ruhemasse des Elektrons von \SI{511}{keV/c^2} ausgeglichen. Ein freies Neutron kann daher über den $\beta^-$-Prozess zerfallen und dabei eine Energie von \SI{0.782}{MeV} auf Elektron, Neutrino und Rückstoß des Tochterkerns verteilen; seine Halbwertszeit beträgt etwa \SI{10}{min}.
+
+
+
+\section{\texorpdfstring{$\gamma$}{Gamma}-Zerfall}
+
+Ähnlich wie Elektronen in Atomen können Nukleonen im Atomkern sowohl im Grundzustand als auch in einem angeregten Zustand vorliegen. Im Kastenmodell (siehe Abb. \ref{fig:kerne:schalenmodell}) haben wir bereits höhere Energieniveaus gesehen, die im Grundzustand unbesetzt geblieben sind. Ein Kern kann diese zusätzliche Energie in Form von hochenergetischer elektromagnetischer Strahlung, der sogenannten $\gamma$-Strahlung, in einem $\gamma$-Zerfall abgeben. Dabei ändern sich weder die Kernladungszahl $Z$ noch die Massezahl $A$
+\begin{equation}
+ {}^{A}_{Z}\mathrm{X}^{*} \rightarrow {}^{A}_{Z}\mathrm{X} + \gamma
+\end{equation}
+Der Stern kennzeichnet den angeregten Atomkern. Eine solche Anregung kann durch vorangehenden radioaktiven Zerfall ($\alpha$- oder $\beta$-Zerfall) oder durch die Absorption eines $\gamma$-Photons entstehen. Oft unterscheiden sich die Eigenschaften Spin, magnetisches und elektrisches Moment sowie Parität des angeregten Kerns von denen des Grundzustands.
+
+\begin{marginfigure}
+    \inputtikz{\currfiledir Fe57_decay}
+    \caption{$\gamma$-Zerfallskette von \ch{^{57}Fe} ausgehend von radioaktiven \ch{^{57}Co}. }
+\end{marginfigure}
+
+
+% Bei Übergängen der Elektronen in der Atomhülle ist das Verhältnis von Atomdurchmesser zu Wellenlänge klein. Atome sind daher schlechte Antennen für elektromagnetische Strahlung dieser Wellenlänge. Dominierend ist die Dipolstrahlung. Die Übergangsrate skaliert wie 
+% \begin{equation}
+%     A_{ik} \propto \left( \frac{2 \pi R}{\lambda} \right)^{2L}
+% \end{equation}
+% mit dem Radius $R$ der Ladungsverteilung (Atom oder Atomkern), der Wellenlänge $\lambda$ und der Ordnung $L$ der Multipol-Strahlung (Dipol, Quadrupol, Oktupol usw.). Bei $\gamma$-Strahlen und Kernen werden die höhere Multipol-Ordnungen wahrscheinlicher als in Atomen. Diese Prozesse ändern auch die Auswahlregeln, da Multipolstrahlung der Ordnung $L$  ein Drehimpuls $L$ trägt. 
+
+Bei $\gamma$-Strahlung von Kernen sind höhere Multipol-Ordnungen (Dipol, Quadrupol, Oktupol usw.) deutlich wahrscheinlicher als in Atomen.
+Die Lebenszeit des angeregten Zustands beträgt bei erlaubten Übergängen typischerweise kleiner als 1 ps. Verbotene Übergänge können jedoch  zu metastabile Kernzustände führen. Diese Kerne werden als Isomere bezeichnet.
+
+
+
+\section{Kernreaktionen}
+
+Es wird ein Teilchen $a$ auf einen Target-Kern $A$ geschossen, symbolisch geschrieben als
+\begin{equation}
+a+A\rightarrow (Aa) \rightarrow b+B + Q
+\end{equation}
+Oft existiert für sehr kurze Zeit ein Zwischenkern $(aA)$ bevor der Endkern $B$ und ggf. ein Teilchen $b$ entsteht. In dieser Reaktion wird die Energie $Q$ frei.
+Ähnlich kann man die elastische Streuung ($A+a$ statt $B + b$) und die inelastische Streuung ($A^\star + a$) schreiben. Für beteiligten Teilchen $a,b$ gibt es sehr viele Möglichkeiten $\alpha$, $p$, $n$, $d$,  $\gamma$, $e^-$, etc. Man benutzt auch die Kurzschreibweise $A(a,b)B$, also Bspw. \ch{^{14}_7N}$(\alpha,p)$\ch{^{17}_8O}.
+
+Hilfreich sind dabei die Erhaltungssätze für die Zahl der Nukleonen, für elektrische Ladung, Energie, Impuls, Drehimpuls. Die Parität ist auch erhalten, aber nicht unter der schwachen Wechselwirkung.
+
+Die Reaktionsenergie $Q$ (oft auf Q-Wert) berechnet sich aus der Massedifferenz. Positives $Q$ bedeutet, dass Energie frei wird, dies eine exotherme Reaktion ist. Negatives $Q$ beschreibt eine Mindest-Wert für die kinetische Energie des Teilchens $a$ und eine endotherme Reaktion. Selbst bei positivem $Q$ muss die Reaktion nicht spontan ablaufen, da evtl. eine Energieschwelle überwunden werden muss.
+Da die kinetische Energie aufgrund der Impulserhaltung nicht vollständig für die Reaktion benutzt werden kann, erhält man für ein ruhendes Target $A$
+\begin{equation}
+    E_{kin,a} \ge - Q  \frac{m_a + m_A}{m_A}
+\end{equation}
+
+
+
+
+\section{Kernspaltung}
+
+
+1938 versuchten Otto Hahn und Fritz Straßmann, durch Beschuss von Uran mit langsamen ('thermischen', $E_{kin} \approx k_b T = 25$ meV) Neutronen Elemente mit größerer Massezahl (Transurane) zu erzeugen. Man wollte also den Urankern durch  Neutroneneinfang und anschließendem Betazerfall verändern.  Es geschieht aber ein anderer Prozess, den  Lise Meitner und Otto Frisch  1939 erklärten
+\begin{equation}
+    ^{235}_{92}\rm{U} \, + \, n_{therm} \, \rightarrow \,  ^{139}_{56}\rm{Ba} \, + \, ^{95}_{36}\rm{Kr} \, + \, 2 \, n 
+\end{equation}
+Der Kern spaltet sich in zwei Tochterkerne auf, wobei die Verteilung der Nukleonen etwas variiert, die angegeben Reaktionsgleichen also nur einen möglichen Spaltungskanal angibt. Die Spaltprodukte sind oft neutronenreich und daher radioaktiv. Es entstehen im Mittel 2.4 Neutronen mit einer mittleren Energie von ca. 2 MeV.
+
+Die freigesetzten Neutronen können eine Kettenreaktion auslösen. Das mittlere Verhältnis $k$ der  Neutronen dieser Generation zu der vorangehenden definiert, ob eine Reaktion unterkritisch ($k < 1$), kritisch ($k = 1$) oder überkritisch ($k > 1$) ist. Einen Kernreaktor balanciert man bei $k=1$, eine Atombombe benutzt $k > 1$. Eine unterkritische Reaktion endet ohne externe Neutronenquelle von alleine.
+
+Es gibt dabei zwei relevante Faktoren: die Energie der Neutronen, bzw. der Anteil der Neutronen, die 'thermische' kinetische Energie haben, und die Konzentration von spaltbarem \ch{^{235}_{92}U}. In einer Atombombe ist \ch{^{235}_{92}U} deutlich über das natürlichem Isotopenverhältnis von 0.7\% angereichert. Dann genügen die schnellen Neutronen. In einem 'thermischen' Atomreaktor wird \ch{^{235}_{92}U} nicht oder nur schwach angereichert, dafür die  freigesetzten Neutronen durch elastische Stöße mit einem Moderator (\ch{H2O}, \ch{D2O}, Graphit) auf niedrige Energie abgebremst.
+
+
+
+\section{Kernfusion}
+
+
+Für Nuklide mit einer Massezahl $A \lessapprox 60$ steigt die Bindungsenergie pro Nukleon mit der Massezahl im Allgemeinen an. Daher kann Energie gewonnen werden, wenn zwei leichte Kerne zu einem schwereren verschmelzen. Dazu muss allerdings die Schwelle der Coulomb-Abstoßung überwunden bzw. durchtunnelt werden. Die erforderliche Energie stammt beispielsweise aus der thermischen Energie $\braket{E_{kin}} = \frac{3}{2} k_B T \approx 1$~keV für $T = 10^7$ K. Ein hoher Druck erhöht die Zahl der Stöße und damit die Reaktionswahrscheinlichkeit.
+
+In Sternen  liefert die Kernfusion die Energie und gleichzeitig entstehen so die leichten Elemente des Universums (jenseits Helium). Schwerere Elemente entstehen in späteren Fusionsphasen (z.B. Fusion von \ch{C} oder \ch{Si}) und in explosiven astrophysikalischen Prozessen (z.B. Supernovae). 
+
+Die Proton-Proton-Kette ist einer von zwei Mechanismen, wie Energie durch Fusion aus Wasserstoff gewonnen wird. Zunächst fusionieren zwei Wasserstoff-Atome\sidenote{Im Plasma der Sonne sind Elektronen von den Kernen getrennt, werden für die Ladungsbilanz hier aber buchhalterisch als am Kern gebunden geschrieben.}
+\begin{equation}
+    \mathrm{{}^{1}H + {}^{1}H \to {}^{2}H + e^+ + e^- + \nu_e + 0{,}42 \; MeV}
+\end{equation}
+Das Neutrino trägt allerdings einen Großteil dieser  Energie mit sich vor. Das Elektron-Positron-Paar vernichtet sich gegenseitig. Die freiwerdende Energie von zweimal 511~keV wird hauptsächlich durch $\gamma$-Strahlen abgegeben. Das Deuterium reagiert innerhalb kurzer Zeit
+\begin{equation}
+\mathrm{{}^{2}H + {}^{1}H \to {}^{3}He + \gamma + 5{,}493 \; MeV}
+\label{eq:kern_Hpp1}
+\end{equation}
+Nach $10^6$ Jahren reagieren zwei \ch{^3He}-Kerne zu \ch{^4He}
+\begin{equation}
+   \mathrm{{}^{3}He + {}^{3}He \to {}^{4}He + 2\,{}^{1}H + 12{,}86 \; MeV}
+\end{equation}
+Insgesamt (also 2x \ref{eq:kern_Hpp1}) ist auf der Reaktionskette bis hier 26.2~MeV Energie frei geworden, ohne die Energie der Neutrinos. In unserer Sonne entstehen 3/4 der Energie in dieser Reaktionskette.
+
+Auf der Erde versucht man, auf ähnliche Weise durch Kernfusion Energie zu gewinnen. Man kann grob zwei Ansätze unterschieden: beim Trägheitseinschluss wird ein kleines Pellet so durch einen Laser bestrahlt, dass es komprimiert und kurzzeitig die Dichten und Temperaturen erzeugt werden. Oder ein Plasma (vollständig ionisiertes Gas) wird in einem kompliziert geformten Magnetfeld eingeschlossen (Tokamak). Dazu müssen hohe Temperaturen $T \approx 10^8$ K) und Teilchendichten $\approx 10^{20}/\rm{m}^3$ erzielt werden. Beide Ansätze machten stetig Fortschritte, sind aber von einer technischen Anwendung noch weit entfernt. 
+
+\newpage
 
 \section{Zusammenfassung}
 
 \textit{Schreiben Sie hier ihre persönliche Zusammenfassung des Kapitels auf. Konzentrieren Sie sich auf die wichtigsten Aspekte und die am Anfang genannten Ziele des Kapitels.}
 
 \vspace*{10cm}
+
 
 
 

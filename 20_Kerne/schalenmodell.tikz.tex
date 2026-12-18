@@ -1,0 +1,258 @@
+% \documentclass[border=0pt]{standalone}
+% \usepackage[utf8]{inputenc}
+% \usepackage{amsmath}
+
+% \input{../tikz_header.tex}
+
+%\begin{document}
+
+% with help of AI
+
+\begin{tikzpicture}[
+    level/.style={thick},
+    conn/.style={thin, gray!65},
+    lead/.style={thin, gray!80},
+    intruder/.style={thin, dashed, gray!80},
+    shell/.style={thick, black},
+    fermi/.style={thick, dashed, blue!70!black},
+    lbl/.style={font=\scriptsize},
+    slbl/.style={font=\scriptsize, text=black!80}
+]
+
+%\path[use as bounding box] (-1.7,-1) rectangle ++(12,13);
+%\clip (-1.7,-1) rectangle ++(12,13);
+%\draw (-1.7,-1) rectangle ++(12,13);
+
+\begin{scope}[scale =0.92]
+
+% ================= PARAMETER FÜR 40Ca (A = 40, in MeV) =================
+\pgfmathsetmacro{\hw}{12.00}     % hbar * omega = 41 * 40^(-1/3) MeV
+\pgfmathsetmacro{\C}{1.85}       % Spin-Bahn-Stärke C (MeV)
+\pgfmathsetmacro{\Dp}{0.36}      % l^2-Parameter Protonen (MeV)
+\pgfmathsetmacro{\Dn}{0.26}      % l^2-Parameter Neutronen (MeV)
+\pgfmathsetmacro{\Ecoul}{0.80}   % Coulomb-Verschiebung Protonen (MeV)
+\pgfmathsetmacro{\yscale}{0.3}  % Skalierung: 0.38 cm pro MeV
+
+% Makro für Niveau: \drawlevel{x1}{x2}{E_MeV}{dy_cm}{Label}
+% (x1..x2 = exakte Energiehöhe, Schräglinie bis x2+0.25 für überlappungsfreien Text)
+\newcommand{\drawlevel}[5]{
+    \pgfmathsetmacro{\ypos}{(#3)*\yscale}
+    \pgfmathsetmacro{\ytext}{\ypos + (#4)}
+    \draw[level] (#1,\ypos) -- (#2,\ypos);
+    \draw[lead] (#2,\ypos) -- (#2+0.25,\ytext) node[right, lbl, inner sep=2pt] {#5};
+}
+
+% ================= 1. ENERGIESKALA IN MeV =================
+\draw[thick, ->] (-1.1, -0.3) -- (-1.1, 52.5*\yscale) node[above, font=\footnotesize] {$E$ [MeV]};
+\foreach \E in {0,5,...,50} {
+    \pgfmathsetmacro{\yE}{\E*\yscale}
+    \draw[thick] (-1.22, \yE) -- (-1.1, \yE);
+    \node[lbl, left] at (-1.25, \yE) {\E};
+}
+\foreach \E in {1,2,...,50} {
+    \pgfmathsetmacro{\yE}{\E*\yscale}
+    \draw[thin] (-1.16, \yE) -- (-1.1, \yE);
+}
+
+% ================= 2. HAUPTSCHALEN (lambda = 0 .. 4) =================
+\foreach \lam in {0,1,2,3,4} {
+    \pgfmathsetmacro{\ylam}{\lam * \hw * \yscale}
+    \node[lbl, left] at (0.35, \ylam) {$\lambda = \lam$};
+    \draw[shell] (0.4, \ylam) -- (1.0, \ylam);
+}
+
+% ================= 3. PROTONEN (links) =================
+\node[font=\small] at (3.2, -0.8) {Protonen ($Z=20$)};
+
+% --- lambda = 0 ---
+\pgfmathsetmacro{\EpOneS}{(0*\hw + \Ecoul)*\yscale}
+\node[slbl, left] at (1.85, \EpOneS) {$1s$};
+\draw[conn] (1.0, 0*\hw*\yscale) -- (1.85, \EpOneS) -- (2.9, \EpOneS);
+\drawlevel{2.9}{3.5}{0*\hw + \Ecoul}{0.0}{$1s_{1/2}$ (2) \textbf{[2]}};
+
+% --- lambda = 1 ---
+\pgfmathsetmacro{\EpOneP}{(1*\hw - 2*\Dp + \Ecoul)*\yscale}
+\pgfmathsetmacro{\EpOnePthree}{(1*\hw - 2*\Dp - 0.5*\C + \Ecoul)}
+\pgfmathsetmacro{\EpOnePone}{(1*\hw - 2*\Dp + 1.0*\C + \Ecoul)}
+\node[slbl, left] at (1.85, \EpOneP) {$1p$};
+\draw[conn] (1.0, 1*\hw*\yscale) -- (1.85, \EpOneP) -- (2.4, \EpOneP);
+\draw[conn] (2.4, \EpOneP) -- (2.9, \EpOnePthree*\yscale);
+\draw[conn] (2.4, \EpOneP) -- (2.9, \EpOnePone*\yscale);
+\drawlevel{2.9}{3.5}{\EpOnePthree}{0.0}{$1p_{3/2}$ (4)};
+\drawlevel{2.9}{3.5}{\EpOnePone}{0.0}{$1p_{1/2}$ (2) \textbf{[8]}};
+
+% --- lambda = 2 (abgeschlossen bei 40Ca) ---
+\pgfmathsetmacro{\EpOneD}{(2*\hw - 6*\Dp + \Ecoul)*\yscale}
+\pgfmathsetmacro{\EpTwoS}{(2*\hw + \Ecoul)*\yscale}
+\pgfmathsetmacro{\EpOneDfive}{(2*\hw - 6*\Dp - 1.0*\C + \Ecoul)}
+\pgfmathsetmacro{\EpTwoSone}{(2*\hw + \Ecoul)}
+\pgfmathsetmacro{\EpOneDthree}{(2*\hw - 6*\Dp + 1.5*\C + \Ecoul)}
+\pgfmathsetmacro{\EpOneFseven}{(3*\hw - 12*\Dp - 1.5*\C + \Ecoul)}
+\node[slbl, left] at (1.85, \EpOneD) {$1d$};
+\node[slbl, left] at (1.85, \EpTwoS) {$2s$};
+\draw[conn] (1.0, 2*\hw*\yscale) -- (1.85, \EpOneD) -- (2.4, \EpOneD);
+\draw[conn] (1.0, 2*\hw*\yscale) -- (1.85, \EpTwoS) -- (2.4, \EpTwoS);
+\draw[conn] (2.4, \EpOneD) -- (2.9, \EpOneDfive*\yscale);
+\draw[conn] (2.4, \EpTwoS) -- (2.9, \EpTwoSone*\yscale);
+\draw[conn] (2.4, \EpOneD) -- (2.9, \EpOneDthree*\yscale);
+\drawlevel{2.9}{3.5}{\EpOneDfive}{0.0}{$1d_{5/2}$ (6)};
+\drawlevel{2.9}{3.5}{\EpTwoSone}{-0.10}{$2s_{1/2}$ (2)};
+\drawlevel{2.9}{3.5}{\EpOneDthree}{+0.10}{$1d_{3/2}$ (4) \textbf{[20]}};
+
+% Fermi-Kante 40Ca (Protonen)
+\pgfmathsetmacro{\yFermiP}{((\EpOneDthree + \EpOneFseven)/2)*\yscale}
+\draw[fermi] (2.75, \yFermiP) -- (4.9, \yFermiP) node[right, font=\tiny, blue!70!black] {$E_F$ ($^{40}\text{Ca}$)};
+
+% --- lambda = 3 ---
+\pgfmathsetmacro{\EpOneF}{(3*\hw - 12*\Dp + \Ecoul)*\yscale}
+\pgfmathsetmacro{\EpTwoP}{(3*\hw - 2*\Dp + \Ecoul)*\yscale}
+%\pgfmathsetmacro{\EpOneFseven}{(3*\hw - 12*\Dp - 1.5*\C + \Ecoul)}
+\pgfmathsetmacro{\EpTwoPthree}{(3*\hw - 2*\Dp - 0.5*\C + \Ecoul)}
+\pgfmathsetmacro{\EpOneFfive}{(3*\hw - 12*\Dp + 2.0*\C + \Ecoul)}
+\pgfmathsetmacro{\EpTwoPone}{(3*\hw - 2*\Dp + 1.0*\C + \Ecoul)}
+\node[slbl, left] at (1.85, \EpOneF) {$1f$};
+\node[slbl, left] at (1.85, \EpTwoP) {$2p$};
+\draw[conn] (1.0, 3*\hw*\yscale) -- (1.85, \EpOneF) -- (2.4, \EpOneF);
+\draw[conn] (1.0, 3*\hw*\yscale) -- (1.85, \EpTwoP) -- (2.4, \EpTwoP);
+\draw[conn] (2.4, \EpOneF) -- (2.9, \EpOneFseven*\yscale);
+\draw[conn] (2.4, \EpTwoP) -- (2.9, \EpTwoPthree*\yscale);
+\draw[conn] (2.4, \EpOneF) -- (2.9, \EpOneFfive*\yscale);
+\draw[conn] (2.4, \EpTwoP) -- (2.9, \EpTwoPone*\yscale);
+\drawlevel{2.9}{3.5}{\EpOneFseven}{0.0}{$1f_{7/2}$ (8) \textbf{[28]}};
+\drawlevel{2.9}{3.5}{\EpTwoPthree}{-0.12}{$2p_{3/2}$ (4)};
+\drawlevel{2.9}{3.5}{\EpOneFfive}{+0.02}{$1f_{5/2}$ (6)};
+\drawlevel{2.9}{3.5}{\EpTwoPone}{-0.18}{$2p_{1/2}$ (2)};
+
+% --- lambda = 4 (+ 1h_11/2) ---
+\pgfmathsetmacro{\EpOneG}{(4*\hw - 20*\Dp + \Ecoul)*\yscale}
+\pgfmathsetmacro{\EpTwoD}{(4*\hw - 6*\Dp + \Ecoul)*\yscale}
+\pgfmathsetmacro{\EpThreeS}{(4*\hw + \Ecoul)*\yscale}
+\pgfmathsetmacro{\EpOneGnine}{(4*\hw - 20*\Dp - 2.0*\C + \Ecoul)}
+\pgfmathsetmacro{\EpTwoDfive}{(4*\hw - 6*\Dp - 1.0*\C + \Ecoul)}
+\pgfmathsetmacro{\EpOneHeleven}{(5*\hw - 30*\Dp - 2.5*\C + \Ecoul)}
+\pgfmathsetmacro{\EpOneGseven}{(4*\hw - 20*\Dp + 2.5*\C + \Ecoul)}
+\pgfmathsetmacro{\EpThreeSone}{(4*\hw + \Ecoul)}
+\pgfmathsetmacro{\EpTwoDthree}{(4*\hw - 6*\Dp + 1.5*\C + \Ecoul)}
+
+\node[slbl, left] at (1.85, \EpOneG) {$1g$};
+\node[slbl, left] at (1.85, \EpTwoD) {$2d$};
+\node[slbl, left] at (1.85, \EpThreeS) {$3s$};
+\draw[conn] (1.0, 4*\hw*\yscale) -- (1.85, \EpOneG) -- (2.4, \EpOneG);
+\draw[conn] (1.0, 4*\hw*\yscale) -- (1.85, \EpTwoD) -- (2.4, \EpTwoD);
+\draw[conn] (1.0, 4*\hw*\yscale) -- (1.85, \EpThreeS) -- (2.4, \EpThreeS);
+
+\draw[conn] (2.4, \EpOneG) -- (2.9, \EpOneGnine*\yscale);
+\draw[conn] (2.4, \EpTwoD) -- (2.9, \EpTwoDfive*\yscale);
+\draw[conn] (2.4, \EpOneG) -- (2.9, \EpOneGseven*\yscale);
+\draw[conn] (2.4, \EpThreeS) -- (2.9, \EpThreeSone*\yscale);
+\draw[conn] (2.4, \EpTwoD) -- (2.9, \EpTwoDthree*\yscale);
+
+% Intruder 1h_11/2 (ohne lambda = 5)
+\node[slbl, gray, left] at (2.45, \EpOneHeleven*\yscale + 0.35) {$1h$};
+\draw[intruder] (2.45, \EpOneHeleven*\yscale + 0.35) -- (2.9, \EpOneHeleven*\yscale);
+
+\drawlevel{2.9}{3.5}{\EpOneGnine}{+0.18}{$1g_{9/2}$ (10) \textbf{[50]}};
+\drawlevel{2.9}{3.5}{\EpTwoDfive}{-0.20}{$2d_{5/2}$ (6)};
+\drawlevel{2.9}{3.5}{\EpOneHeleven}{-0.04}{$1h_{11/2}$ (12)};
+\drawlevel{2.9}{3.5}{\EpOneGseven}{+0.04}{$1g_{7/2}$ (8)};
+\drawlevel{2.9}{3.5}{\EpThreeSone}{-0.10}{$3s_{1/2}$ (2)};
+\drawlevel{2.9}{3.5}{\EpTwoDthree}{+0.12}{$2d_{3/2}$ (4) \textbf{[82]}};
+
+
+% ================= 4. NEUTRONEN (rechts) =================
+\node[font=\small] at (7.9, -0.8) {Neutronen ($N=20$)};
+
+% --- lambda = 0 ---
+\pgfmathsetmacro{\EnOneS}{(0*\hw)*\yscale}
+\node[slbl, left] at (6.75, \EnOneS) {$1s$};
+\draw[conn] (6.75, \EnOneS) -- (7.5, \EnOneS);
+\drawlevel{7.5}{8.1}{0*\hw}{0.0}{$1s_{1/2}$ (2) \textbf{[2]}};
+
+% --- lambda = 1 ---
+\pgfmathsetmacro{\EnOneP}{(1*\hw - 2*\Dn)*\yscale}
+\pgfmathsetmacro{\EnOnePthree}{(1*\hw - 2*\Dn - 0.5*\C)}
+\pgfmathsetmacro{\EnOnePone}{(1*\hw - 2*\Dn + 1.0*\C)}
+\node[slbl, left] at (6.75, \EnOneP) {$1p$};
+\draw[conn] (6.75, \EnOneP) -- (7.0, \EnOneP);
+\draw[conn] (7.0, \EnOneP) -- (7.5, \EnOnePthree*\yscale);
+\draw[conn] (7.0, \EnOneP) -- (7.5, \EnOnePone*\yscale);
+\drawlevel{7.5}{8.1}{\EnOnePthree}{0.0}{$1p_{3/2}$ (4)};
+\drawlevel{7.5}{8.1}{\EnOnePone}{0.0}{$1p_{1/2}$ (2) \textbf{[8]}};
+
+% --- lambda = 2 (abgeschlossen bei 40Ca) ---
+\pgfmathsetmacro{\EnOneD}{(2*\hw - 6*\Dn)*\yscale}
+\pgfmathsetmacro{\EnTwoS}{(2*\hw)*\yscale}
+\pgfmathsetmacro{\EnOneDfive}{(2*\hw - 6*\Dn - 1.0*\C)}
+\pgfmathsetmacro{\EnTwoSone}{(2*\hw)}
+\pgfmathsetmacro{\EnOneDthree}{(2*\hw - 6*\Dn + 1.5*\C)}
+\node[slbl, left] at (6.75, \EnOneD) {$1d$};
+\node[slbl, left] at (6.75, \EnTwoS) {$2s$};
+\draw[conn] (6.75, \EnOneD) -- (7.0, \EnOneD);
+\draw[conn] (6.75, \EnTwoS) -- (7.0, \EnTwoS);
+\draw[conn] (7.0, \EnOneD) -- (7.5, \EnOneDfive*\yscale);
+\draw[conn] (7.0, \EnTwoS) -- (7.5, \EnTwoSone*\yscale);
+\draw[conn] (7.0, \EnOneD) -- (7.5, \EnOneDthree*\yscale);
+\drawlevel{7.5}{8.1}{\EnOneDfive}{0.0}{$1d_{5/2}$ (6)};
+\drawlevel{7.5}{8.1}{\EnTwoSone}{-0.10}{$2s_{1/2}$ (2)};
+\drawlevel{7.5}{8.1}{\EnOneDthree}{+0.10}{$1d_{3/2}$ (4) \textbf{[20]}};
+
+\pgfmathsetmacro{\EnOneFseven}{(3*\hw - 12*\Dn - 1.5*\C)}
+% Fermi-Kante 40Ca (Neutronen)
+\pgfmathsetmacro{\yFermiN}{((\EnOneDthree + \EnOneFseven)/2)*\yscale}
+\draw[fermi] (7.35, \yFermiN) -- (9.5, \yFermiN) node[right, font=\tiny, blue!70!black] {$E_F$ ($^{40}\text{Ca}$)};
+
+% --- lambda = 3 ---
+\pgfmathsetmacro{\EnOneF}{(3*\hw - 12*\Dn)*\yscale}
+\pgfmathsetmacro{\EnTwoP}{(3*\hw - 2*\Dn)*\yscale}
+
+\pgfmathsetmacro{\EnTwoPthree}{(3*\hw - 2*\Dn - 0.5*\C)}
+\pgfmathsetmacro{\EnOneFfive}{(3*\hw - 12*\Dn + 2.0*\C)}
+\pgfmathsetmacro{\EnTwoPone}{(3*\hw - 2*\Dn + 1.0*\C)}
+\node[slbl, left] at (6.75, \EnOneF) {$1f$};
+\node[slbl, left] at (6.75, \EnTwoP) {$2p$};
+\draw[conn] (6.75, \EnOneF) -- (7.0, \EnOneF);
+\draw[conn] (6.75, \EnTwoP) -- (7.0, \EnTwoP);
+\draw[conn] (7.0, \EnOneF) -- (7.5, \EnOneFseven*\yscale);
+\draw[conn] (7.0, \EnTwoP) -- (7.5, \EnTwoPthree*\yscale);
+\draw[conn] (7.0, \EnOneF) -- (7.5, \EnOneFfive*\yscale);
+\draw[conn] (7.0, \EnTwoP) -- (7.5, \EnTwoPone*\yscale);
+\drawlevel{7.5}{8.1}{\EnOneFseven}{0.0}{$1f_{7/2}$ (8) \textbf{[28]}};
+\drawlevel{7.5}{8.1}{\EnTwoPthree}{0.0}{$2p_{3/2}$ (4)};
+\drawlevel{7.5}{8.1}{\EnOneFfive}{-0.08}{$1f_{5/2}$ (6)};
+\drawlevel{7.5}{8.1}{\EnTwoPone}{+0.12}{$2p_{1/2}$ (2)};
+
+% --- lambda = 4 (+ 1h_11/2) ---
+\pgfmathsetmacro{\EnOneG}{(4*\hw - 20*\Dn)*\yscale}
+\pgfmathsetmacro{\EnTwoD}{(4*\hw - 6*\Dn)*\yscale}
+\pgfmathsetmacro{\EnThreeS}{(4*\hw)*\yscale}
+\pgfmathsetmacro{\EnOneGnine}{(4*\hw - 20*\Dn - 2.0*\C)}
+\pgfmathsetmacro{\EnTwoDfive}{(4*\hw - 6*\Dn - 1.0*\C)}
+\pgfmathsetmacro{\EnOneGseven}{(4*\hw - 20*\Dn + 2.5*\C)}
+\pgfmathsetmacro{\EnOneHeleven}{(5*\hw - 30*\Dn - 2.5*\C)}
+\pgfmathsetmacro{\EnThreeSone}{(4*\hw)}
+\pgfmathsetmacro{\EnTwoDthree}{(4*\hw - 6*\Dn + 1.5*\C)}
+\node[slbl, left] at (6.75, \EnOneG) {$1g$};
+\node[slbl, left] at (6.75, \EnTwoD) {$2d$};
+\node[slbl, left] at (6.75, \EnThreeS) {$3s$};
+\draw[conn] (6.75, \EnOneG) -- (7.0, \EnOneG);
+\draw[conn] (6.75, \EnTwoD) -- (7.0, \EnTwoD);
+\draw[conn] (6.75, \EnThreeS) -- (7.0, \EnThreeS);
+\draw[conn] (7.0, \EnOneG) -- (7.5, \EnOneGnine*\yscale);
+\draw[conn] (7.0, \EnTwoD) -- (7.5, \EnTwoDfive*\yscale);
+\draw[conn] (7.0, \EnOneG) -- (7.5, \EnOneGseven*\yscale);
+\draw[conn] (7.0, \EnThreeS) -- (7.5, \EnThreeSone*\yscale);
+\draw[conn] (7.0, \EnTwoD) -- (7.5, \EnTwoDthree*\yscale);
+% Intruder 1h_11/2 (ohne lambda = 5)
+\node[slbl, gray, left] at (7.05, \EnOneHeleven*\yscale + 0.35) {$1h$};
+\draw[intruder] (7.05, \EnOneHeleven*\yscale + 0.35) -- (7.5, \EnOneHeleven*\yscale);
+\drawlevel{7.5}{8.1}{\EnOneGnine}{0.0}{$1g_{9/2}$ (10) \textbf{[50]}};
+\drawlevel{7.5}{8.1}{\EnTwoDfive}{0.0}{$2d_{5/2}$ (6)};
+\drawlevel{7.5}{8.1}{\EnOneGseven}{-0.24}{$1g_{7/2}$ (8)};
+\drawlevel{7.5}{8.1}{\EnOneHeleven}{-0.02}{$1h_{11/2}$ (12)};
+\drawlevel{7.5}{8.1}{\EnThreeSone}{+0.14}{$3s_{1/2}$ (2)};
+\drawlevel{7.5}{8.1}{\EnTwoDthree}{+0.12}{$2d_{3/2}$ (4) \textbf{[82]}};
+\end{scope}
+\end{tikzpicture}
+
+
+%\end{document}

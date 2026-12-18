@@ -1,0 +1,102 @@
+
+% \documentclass[tikz,border=6pt]{standalone}
+
+%  \input{../tikz_header.tex}
+
+% \begin{document}
+
+% with help of AI ...
+
+% Nuclear parameters: Pb-208
+\pgfmathsetmacro{\A}{208}
+\pgfmathsetmacro{\N}{126}
+\pgfmathsetmacro{\Z}{82}
+
+\pgfmathsetmacro{\R}{1.25*\A^(1/3)}
+\pgfmathsetmacro{\a}{0.67}
+\pgfmathsetmacro{\Vn}{51-33*(\N-\Z)/\A}
+\pgfmathsetmacro{\Vp}{51+33*(\N-\Z)/\A}
+\pgfmathsetmacro{\ke}{1.44}
+\pgfmathsetmacro{\Rc}{\R}
+
+
+\pgfmathsetmacro{\Epone}{8}
+\pgfmathsetmacro{\Epthree}{-5.995}
+
+\begin{tikzpicture}[font=\small]
+
+\begin{axis}[
+    width=50mm,
+    height=40mm,
+    xmin=0,
+    xmax=40,
+    ymin=-10,
+   % ymax=30,
+  %  axis lines=middle,
+   % axis line style={black, semithick},
+   % grid=none,
+  xtick={0},
+   ytick={0},
+   % tick align=outside,
+   % tick style={black},
+   % tick label style={font=\small},
+   % xticklabel style={anchor=south},
+   % label style={font=\small},
+    xlabel={radialer Abstand $r$},
+  %  xlabel style={anchor=north east},
+    ylabel={Energie $E$},
+   % ylabel style={anchor= east},
+    samples=300,
+    no marks,
+]
+
+
+% ==========================================
+% RIGHT: PROTONS OVER r
+% ==========================================
+
+
+
+% Total proton potential
+\addplot[
+    black,
+     thick,
+    domain=0:50
+]
+{
+    -\Vp/(1+exp((x-\R)/\a))
+    +
+    (x < \Rc ?
+    \ke*\Z/(2*\Rc)*(3-(x/\Rc)^2)
+    :
+    \ke*\Z/x)
+};
+
+\addplot[black, domain=0:50]
+{0};
+
+
+% Proton energy levels
+\addplot[blue,domain=0:50]
+{\Epone};
+\node[anchor=south]
+    at (axis cs:\R/2,\Epone) {$E_\alpha$};
+
+    % Proton energy levels
+
+\addplot[black, dashed,domain=0:\R]
+{\Epthree};
+
+\node[anchor=south,font=\tiny]
+    at (axis cs:\R/2,\Epthree) {$3s$};
+
+
+% Potential labels
+
+\node[black] at (axis cs:12,-4)   {$V(r)$};
+
+
+\end{axis}
+\end{tikzpicture}
+
+%\end{document}

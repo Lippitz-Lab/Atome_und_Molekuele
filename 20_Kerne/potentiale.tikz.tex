@@ -1,0 +1,165 @@
+
+% \documentclass[tikz,border=6pt]{standalone}
+
+ %\input{../tikz_header.tex}
+
+% \begin{document}
+
+% with help of AI ...
+
+% Nuclear parameters: Pb-208
+\pgfmathsetmacro{\A}{208}
+\pgfmathsetmacro{\N}{126}
+\pgfmathsetmacro{\Z}{82}
+
+\pgfmathsetmacro{\R}{1.25*\A^(1/3)}
+\pgfmathsetmacro{\a}{0.67}
+\pgfmathsetmacro{\Vn}{51-33*(\N-\Z)/\A}
+\pgfmathsetmacro{\Vp}{51+33*(\N-\Z)/\A}
+\pgfmathsetmacro{\ke}{1.44}
+\pgfmathsetmacro{\Rc}{\R}
+
+% Numerical s-state energies (MeV)
+\pgfmathsetmacro{\Enone}{-39.824}
+\pgfmathsetmacro{\Entwo}{-29.056}
+\pgfmathsetmacro{\Enthree}{-14.477}
+
+\pgfmathsetmacro{\Epone}{-31.851}
+\pgfmathsetmacro{\Eptwo}{-21.032}
+\pgfmathsetmacro{\Epthree}{-5.995}
+
+\begin{tikzpicture}[font=\small]
+
+\begin{axis}[
+    width=60mm,
+    height=50mm,
+    xmin=-20,
+    xmax=20,
+    ymin=-60,
+    ymax=30,
+    axis lines=middle,
+   % axis line style={black, semithick},
+   % grid=none,
+    xtick={-7,0,7},
+    ytick={-50,0,20},
+   % tick align=outside,
+   % tick style={black},
+   % tick label style={font=\small},
+    xticklabel style={anchor=south},
+   % label style={font=\small},
+    xlabel={$r\;[\mathrm{fm}]$},
+    xlabel style={anchor=north east},
+    ylabel={$E,\ V(r)\;[\mathrm{MeV}]$},
+    ylabel style={anchor= east},
+    samples=300,
+    no marks,
+]
+
+% ==========================================
+% LEFT: NEUTRONS OVER -r
+% ==========================================
+
+% Woods-Saxon potential
+\addplot[
+    blue,
+     thick,
+    domain=-12:0
+]
+{
+    -\Vn/(1+exp((abs(x)-\R)/\a))
+};
+
+% Neutron energy levels
+\addplot[gray,dotted,domain=-\R:0]
+{\Enone};
+\addplot[gray,dotted,domain=-\R:0]
+{\Entwo};
+\addplot[gray,dotted,domain=-\R:0]
+{\Enthree};
+
+\node[anchor=south,font=\tiny]
+    at (axis cs:-\R/2,\Enone) {$1s$};
+
+\node[anchor=south,font=\tiny]
+    at (axis cs:-\R/2,\Entwo) {$2s$};
+
+\node[anchor=south,font=\tiny]
+    at (axis cs:-\R/2,\Enthree) {$3s$};
+
+\node[font=\small] at (axis cs:-10,-30)
+    {$V_{\rm WS}$};
+
+\node[right] at (axis cs:-20,-55) {Neutronen};
+
+% ==========================================
+% RIGHT: PROTONS OVER r
+% ==========================================
+
+% Woods-Saxon nuclear potential
+\addplot[
+    blue,
+    domain=0:30
+]
+{
+    -\Vp/(1+exp((x-\R)/\a))
+};
+
+% Coulomb potential
+\addplot[
+    red,
+    domain=0.001:20
+]
+{
+    x < \Rc ?
+    \ke*\Z/(2*\Rc)*(3-(x/\Rc)^2)
+    :
+    \ke*\Z/x
+};
+
+% Total proton potential
+\addplot[
+    black,
+     thick,
+    domain=0:20
+]
+{
+    -\Vp/(1+exp((x-\R)/\a))
+    +
+    (x < \Rc ?
+    \ke*\Z/(2*\Rc)*(3-(x/\Rc)^2)
+    :
+    \ke*\Z/x)
+};
+
+% Proton energy levels
+\addplot[gray, dotted,domain=0:\R]
+{\Epone};
+\addplot[gray, dotted,domain=0:\R]
+{\Eptwo};
+\addplot[gray, dotted,domain=0:\R]
+{\Epthree};
+
+\node[anchor=south,font=\tiny]
+    at (axis cs:\R/2,\Epone) {$1s$};
+
+\node[anchor=south,font=\tiny]
+    at (axis cs:\R/2,\Eptwo) {$2s$};
+
+\node[anchor=south,font=\tiny]
+    at (axis cs:\R/2,\Epthree) {$3s$};
+
+% Potential labels
+\node[font=\small] at (axis cs:11,-42)
+    {$V_{\rm WS}$};
+
+\node[font=\small] at (axis cs:9,20)
+    {$V_C$};
+
+%\node[black,font=\small] at (axis cs:9,-10)   {$V_p(r)$};
+
+\node[left] at (axis cs:20,-55) {Protonen};
+
+\end{axis}
+\end{tikzpicture}
+
+%\end{document}

@@ -1,0 +1,44 @@
+
+% \documentclass[tikz,border=5pt]{standalone}
+
+% \usepackage{pgfplots}
+% \pgfplotsset{compat=1.18}
+
+% \begin{document}
+
+\begin{tikzpicture}
+\begin{axis}[
+    width=50mm,
+    height=40mm,
+    xlabel={$(Z-2)\cdot\sqrt{{1\,\mathrm{MeV}}/{E_\alpha}}$},
+    ylabel={$\log(\lambda/10^{21}\,\mathrm{s}^{-1})$},
+    font = \small
+]
+
+% Experimental data
+\addplot[
+    only marks,
+    mark=*,
+    mark size=1pt,
+    black
+]
+table[
+    x index=0,
+    y index=1,
+    col sep = comma,
+]
+{\currfiledir data/gallagher.dat};
+
+% Linear fit
+\addplot[
+    red,
+    thick,
+    domain=26.9:45.4,
+    samples=2
+]
+{-1.4683*x + 26.5290};
+
+\end{axis}
+\end{tikzpicture}
+
+%\end{document}
